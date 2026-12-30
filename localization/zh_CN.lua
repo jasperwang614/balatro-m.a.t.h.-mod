@@ -90,7 +90,7 @@ return {
             j_unprv_attention = {
                 name = "Attention Is All You Need",
                 text = {
-                    "每张{C:attention}计分牌{}：{C:mult}+#1#{} 倍率 × 本手牌张数",
+                    "其他{C:attention}小丑牌{}触发时：{C:chips}+筹码{}（小丑牌数+手牌数），{C:mult}+倍率{}（1+剩余出牌数）",
                     "{C:inactive}自注意力：每个位置关注所有位置，O(n²){}",
                     "{C:inactive}《Attention Is All You Need》— Vaswani et al., NeurIPS 2017{}",
                 },

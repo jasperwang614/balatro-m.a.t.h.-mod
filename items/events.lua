@@ -125,7 +125,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版 Stuntman
-            pos = { x = 8, y = 6 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 8, y = 6 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -170,7 +172,9 @@ return {
             rarity = 3,          -- Rare（终极彩蛋；后续可升 Legendary + soul）
             cost = 10,
             -- 占位：原版 Egg
-            pos = { x = 0, y = 10 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 6, y = 5 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -231,7 +235,9 @@ return {
             rarity = 4,          -- Legendary（招牌）
             cost = 20,
             -- 占位：原版 Constellation
-            pos = { x = 9, y = 10 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 4, y = 6 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -266,7 +272,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版 Bootstraps
-            pos = { x = 9, y = 8 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 7, y = 2 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -293,7 +301,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版（1,10）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 1, y = 10 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 5, y = 6 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -331,7 +341,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版（2,3）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 2, y = 3 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 6, y = 6 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -366,7 +378,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版（5,4）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 5, y = 4 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 7, y = 6 },
             -- 拒领百万：无法出售
             can_sell = function(self, card, context)
                 return false

@@ -75,7 +75,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版图集（3,0）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 3, y = 0 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 1, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -103,7 +105,9 @@ return {
             rarity = 3,          -- Rare
             cost = 7,
             -- 占位：原版图集（8,0）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 8, y = 0 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 2, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -136,7 +140,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版图集（9,0）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 9, y = 0 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 3, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -172,7 +178,9 @@ return {
             rarity = 3,          -- Rare
             cost = 7,
             -- 占位：原版图集（0,1）帧，美术图集完成后换 unprv_jokers
+            atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
+            soul_pos = { x = 4, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -216,7 +224,9 @@ return {
             rarity = 2,          -- Uncommon（无联动时版本效果难触发，定为罕见）
             cost = 6,
             -- 占位：原版图集（4,1）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 4, y = 1 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 5, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,

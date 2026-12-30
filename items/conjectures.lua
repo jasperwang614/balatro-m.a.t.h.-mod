@@ -18,7 +18,9 @@ return {
             cost = 6,
             -- 占位：不写 atlas（SMODS 默认用原版 Joker 图集），
             -- pos 指向原版 Fibonacci 小丑的帧；美术图集完成后换 unprv_jokers。
-            pos = { x = 1, y = 5 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 7, y = 4 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -74,7 +76,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版 Even Steven（偶数主题），美术图集完成后换 unprv_jokers
-            pos = { x = 8, y = 3 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 5, y = 4 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -135,7 +139,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版 8 Ball（8 与 9 主题）
-            pos = { x = 0, y = 5 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 6, y = 4 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,

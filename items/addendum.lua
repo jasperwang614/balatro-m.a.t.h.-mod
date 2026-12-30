@@ -124,7 +124,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版图集（6,10）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 6, y = 10 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 4, y = 2 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -172,7 +174,9 @@ return {
             rarity = 2,          -- Uncommon（小牌流基调卡）
             cost = 6,
             -- 占位：原版图集（2,5）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 2, y = 5 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 1, y = 2 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,

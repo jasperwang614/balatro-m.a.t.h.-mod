@@ -35,8 +35,8 @@ return {
             },
             rarity = 2,          -- Uncommon
             cost = 6,
-            -- 占位：原版 Golden（金钱主题）
-            pos = { x = 9, y = 2 },
+            atlas = 'unprv_jokers',
+            pos = { x = 5, y = 7 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -67,8 +67,9 @@ return {
             },
             rarity = 2,          -- Uncommon
             cost = 6,
-            -- 占位：原版 Runner（序列/递推主题）
-            pos = { x = 3, y = 10 },
+            atlas = 'unprv_jokers',
+            pos = { x = 7, y = 7 },
+            soul_pos = { x = 9, y = 7 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -100,8 +101,9 @@ return {
             },
             rarity = 2,          -- Uncommon
             cost = 6,
-            -- 占位：原版 Satellite
-            pos = { x = 8, y = 7 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 8 },
+            soul_pos = { x = 1, y = 8 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -142,7 +144,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版 Turtle Bean
-            pos = { x = 4, y = 13 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 3, y = 2 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -171,8 +175,9 @@ return {
             },
             rarity = 3,          -- Rare
             cost = 8,
-            -- 占位：原版 Diet Cola
-            pos = { x = 8, y = 14 },
+            atlas = 'unprv_wheat',
+            pos = { x = 0, y = 0 },
+            display_size = { w = 85, h = 114 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -228,7 +233,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版（2,9）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 2, y = 9 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 1, y = 4 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,

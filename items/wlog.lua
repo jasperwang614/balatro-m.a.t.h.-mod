@@ -130,10 +130,14 @@ end
 for _, name in ipairs({ 'play_cards_from_highlighted', 'discard_cards_from_highlighted' }) do
     local ref = G.FUNCS[name]
     if ref then
-        G.FUNCS[name] = function(e)
+        -- 必须透传额外参数：The Hook 等盲注会以 (nil, true) 调用
+        -- discard_cards_from_highlighted，第二参 hook=true 表示盲注弃牌不算玩家弃牌、
+        -- 不改 STATE。吞掉它会让原版走 if not hook 分支，把出牌中途的 STATE 改成
+        -- DRAW_TO_HAND，导致 update_hand_played 永不执行、回合无法结算。
+        G.FUNCS[name] = function(e, ...)
             unprv_wlog_close_popup()
             unprv_wlog_disarm(true)
-            ref(e)
+            return ref(e, ...)
         end
     end
 end
@@ -182,7 +186,8 @@ return {
         rarity = 3,          -- Rare
         cost = 8,
         -- 占位：原版（1,0）帧，美术图集完成后换 unprv_jokers
-        pos = { x = 1, y = 0 },
+        atlas = 'unprv_jokers',
+        pos = { x = 9, y = 5 },
         blueprint_compat = false,
         eternal_compat = true,
         perishable_compat = true,

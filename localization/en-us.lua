@@ -91,7 +91,7 @@ return {
             j_unprv_attention = {
                 name = "Attention Is All You Need",
                 text = {
-                    "Each {C:attention}scoring card{}: {C:mult}+#1#{} Mult × cards in hand",
+                    "When another {C:attention}Joker{} triggers: {C:chips}+Chips{} (Jokers+hand), {C:mult}+Mult{} (1+hands left)",
                     "{C:inactive}Self-attention: every position attends to all positions, O(n²){}",
                     "{C:inactive}Vaswani et al., NeurIPS 2017{}",
                 },

@@ -102,7 +102,9 @@ return {
             rarity = 3,          -- Rare（核弹定位，价格显示 ≈3，UI 层暂按 $3）
             cost = 3,
             -- 占位：原版 Joker（$1 基础小丑），美术图集完成后换 unprv_jokers
-            pos = { x = 0, y = 0 },
+            atlas = 'unprv_jokers',
+            pos = { x = 8, y = 7 },
+            soul_pos = { x = 9, y = 7 },
             blueprint_compat = true,   -- 蓝图/头脑风暴不禁用（定稿）
             eternal_compat = true,
             perishable_compat = true,
@@ -157,8 +159,8 @@ return {
             },
             rarity = 2,          -- Uncommon
             cost = 5,
-            -- 占位：原版 Odd Todd（7、3 都是奇数）
-            pos = { x = 9, y = 3 },
+            atlas = 'unprv_jokers',
+            pos = { x = 3, y = 7 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -191,8 +193,8 @@ return {
             },
             rarity = 2,          -- Uncommon
             cost = 6,
-            -- 占位：原版 Misprint（数字错印 = 0.999 梗）
-            pos = { x = 6, y = 2 },
+            atlas = 'unprv_jokers',
+            pos = { x = 2, y = 7 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -224,8 +226,8 @@ return {
             },
             rarity = 2,          -- Uncommon
             cost = 5,
-            -- 占位：原版 Scholar（A 主题）
-            pos = { x = 0, y = 4 },
+            atlas = 'unprv_jokers',
+            pos = { x = 4, y = 7 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -257,7 +259,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版 Seeing Double
-            pos = { x = 4, y = 4 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 3, y = 5 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -388,7 +392,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版 Lucky Cat（赌场主题）
-            pos = { x = 5, y = 14 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 2, y = 5 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -424,7 +430,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版 Ice Cream
-            pos = { x = 4, y = 10 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 3, y = 4 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -450,7 +458,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版 Blue Joker
-            pos = { x = 7, y = 10 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 1, y = 5 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -480,7 +490,8 @@ return {
             rarity = 2,          -- Uncommon（梗线招牌）
             cost = 5,
             -- 占位：原版（1,4）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 1, y = 4 },
+            atlas = 'unprv_jokers',
+            pos = { x = 9, y = 6 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -531,8 +542,9 @@ return {
             },
             rarity = 3,          -- Rare
             cost = 8,
-            -- 占位：原版（1,1）帧
-            pos = { x = 1, y = 1 },
+            atlas = 'unprv_q84',
+            pos = { x = 0, y = 0 },
+            display_size = { w = 50, h = 114 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,

@@ -33,7 +33,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版（0,1）帧
+            atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
+            soul_pos = { x = 6, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -71,7 +73,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版（2,4）帧
-            pos = { x = 2, y = 4 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 7, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -102,7 +106,9 @@ return {
             rarity = 2,          -- Uncommon
             cost = 6,
             -- 占位：原版（3,4）帧
-            pos = { x = 3, y = 4 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 9, y = 1 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,

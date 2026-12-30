@@ -145,7 +145,9 @@ return {
         config = { extra = {} },
         cost = 3,
         -- 占位：原版 Tarot 图集（0,2）帧，美术图集完成后换 unprv 图集
-        pos = { x = 0, y = 2 },
+        atlas = 'unprv_jokers',
+        pos = { x = 0, y = 1 },
+        soul_pos = { x = 4, y = 5 },
         can_use = function(self, card)
             return true
         end,
@@ -215,8 +217,8 @@ return {
         set = 'Spectral',
         config = { extra = {} },
         cost = 4,
-        -- 占位：原版 Spectral Ankh（复制主题）帧
-        pos = { x = 0, y = 5 },
+        atlas = 'unprv_jokers',
+        pos = { x = 1, y = 3 },
         can_use = function(self, card)
             return G.hand and #G.hand.highlighted >= 1
         end,
@@ -246,7 +248,8 @@ return {
         config = { extra = {} },
         cost = 4,
         -- 占位：原版 Spectral Hex（小丑主题）帧
-        pos = { x = 2, y = 5 },
+        atlas = 'unprv_jokers',
+        pos = { x = 9, y = 2 },
         can_use = function(self, card)
             return G.jokers and #G.jokers.highlighted >= 1
         end,

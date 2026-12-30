@@ -125,9 +125,10 @@ end
 for _, name in ipairs({ 'play_cards_from_highlighted', 'discard_cards_from_highlighted' }) do
     local ref = G.FUNCS[name]
     if ref then
-        G.FUNCS[name] = function(e)
+        -- 必须透传额外参数（尤其 hook）：见 wlog.lua 同处注释
+        G.FUNCS[name] = function(e, ...)
             unprv_zero_disarm(true)
-            ref(e)
+            return ref(e, ...)
         end
     end
 end
@@ -186,7 +187,8 @@ return {
         rarity = 3,          -- Rare
         cost = 8,
         -- 占位：原版（6,4）帧，美术图集完成后换 unprv_jokers
-        pos = { x = 6, y = 4 },
+        atlas = 'unprv_jokers',
+        pos = { x = 0, y = 3 },
         blueprint_compat = true,
         eternal_compat = true,
         perishable_compat = true,

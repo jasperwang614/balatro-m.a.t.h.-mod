@@ -59,7 +59,9 @@ return {
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版（9,1）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 9, y = 1 },
+            atlas = 'unprv_jokers',
+            pos = { x = 0, y = 1 },
+            soul_pos = { x = 2, y = 6 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,

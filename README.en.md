@@ -4,7 +4,7 @@
 
 A math-themed Balatro content mod: conjectures, great moments in mathematical history, entropy, memes and named numbers — the whole mathematical universe pressed into jokers.
 
-**v1.4.2**: 56 jokers + 6 consumables + a 4-voucher chain + 1 custom deck + 8 achievements. The achievement system, Prime Deck, Green–Tao Theorem, four-volume voucher chain and the legendary joker Kun are all live. v1.4.2 reworks Kun (practise with a 2+5 hand or a lone K; every scoring hand picks up the current multiplier) and adds three new custom card arts (von Neumann, Ada Lovelace, Kun). Playtesting, feedback and art contributions are all welcome.
+**v1.4.2**: 56 jokers + 6 consumables + a 4-voucher chain + 1 custom deck + 8 achievements. The achievement system, Prime Deck, Green–Tao Theorem, four-volume voucher chain and the legendary joker Kun are all live. v1.4.2 reworks Kun (practise with a 2+5 hand or a lone K; every scoring hand picks up the current multiplier) and adds three new custom card arts (von Neumann, Ada Lovelace, Kun). Playtesting and feedback are all welcome.
 
 ## Installation
 
@@ -60,19 +60,9 @@ A math-themed Balatro content mod: conjectures, great moments in mathematical hi
 
 ## Status and Known Issues
 
-- 5 custom card arts are enabled (Fields Medal, Calabi–Yau Manifold, von Neumann, Ada Lovelace, Kun — the `unprv_jokers` atlas); the rest are still vanilla placeholders, and contributions are welcome.
 - Some card values are first drafts; balance will be unified after full-run integration testing.
 - The v1.5 update is scheduled: a Chinese Mathematics Gallery (Yang Hui's Triangle / twelve-tone equal temperament), a duality version, more card art, and more.
 - `Note That…`'s corner sticker is likewise a placeholder icon (a frame from the vanilla stickers atlas).
-
-## Art Wanted 🎨
-
-If you enjoy this mod, original card art contributions are very welcome:
-
-- Style: Balatro card art — heavy black outlines, flat fills, high-saturation clashing colours, **no text on the art** (all copy lives in localization).
-- Size: 71×95 per frame (1x) / 142×190 (2x).
-- Template: the repo's `assets/template/` contains blank numbered grid templates (1x and 2x).
-- Submit frames by pos index as a PR, or open an Issue with your layered source file. Accepted art gets enabled as a custom atlas and replaces every placeholder.
 
 ## License
 

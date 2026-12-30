@@ -147,6 +147,9 @@ end
 -- 美术图集完成后：放 assets/1x/jokers.png 与 assets/2x/jokers.png，启用下面两行，
 -- 并把每张卡 atlas 改回 "unprv_jokers"。
 SMODS.Atlas({ key = "unprv_jokers", path = "jokers.png", px = 71, py = 95 })
+SMODS.Atlas({ key = "unprv_wheat", path = "wheat.png", px = 85, py = 114 })
+SMODS.Atlas({ key = "unprv_q84", path = "q84.png", px = 50, py = 114 })
+SMODS.Atlas({ key = "modicon", path = "modicon.png", px = 71, py = 71 })
 
 -- “注意到……”的角标贴纸：被注意到的牌在左上角打一个常驻标签，
 -- 复用原版 stickers 图集 (5,0) 帧做占位（红系图标=醒目），回合结束摘除。
@@ -191,3 +194,94 @@ local function load_folder(folder)
 end
 
 load_folder("items")
+
+-- 主菜单黑绿漩涡背景
+G.C.UNPRV_GREEN = HEX("1a5c2e")
+G.C.UNPRV_BLACK = HEX("050505")
+local unprv_main_menu_ref = Game.main_menu
+function Game:main_menu(change_context)
+    local ret = unprv_main_menu_ref(self, change_context)
+    G.SPLASH_BACK:define_draw_steps({
+        {
+            shader = "splash",
+            send = {
+                { name = "time", ref_table = G.TIMERS, ref_value = "REAL_SHADER" },
+                { name = "vort_speed", val = 0.4 },
+                { name = "colour_1", ref_table = G.C, ref_value = "UNPRV_GREEN" },
+                { name = "colour_2", ref_table = G.C, ref_value = "UNPRV_BLACK" },
+            },
+        },
+    })
+    local sel = (UNPRV_MENU_LIST or {})[(UNPRV_CFG and UNPRV_CFG.menu_card) or 1]
+    if sel and sel.key then
+    local newcard = create_card('Joker', G.title_top, nil, nil, nil, nil, sel.key, 'unprv')
+    G.title_top.T.w = G.title_top.T.w * 1.7675
+    G.title_top.T.x = G.title_top.T.x - 0.8
+    G.title_top:emplace(newcard)
+    end
+    return ret
+end
+
+-- 配置：主菜单展示卡选择
+UNPRV_CFG = SMODS.current_mod.config
+local UNPRV_MENU_CARDS = {
+    { key = 'j_unprv_zero', label = '0' },
+    { key = 'j_unprv_attention', label = 'Attention' },
+    { key = 'j_unprv_binary', label = '101' },
+    { key = 'j_unprv_notice', label = 'Notice' },
+    { key = 'j_unprv_kun', label = 'Kun' },
+    { key = 'j_unprv_wlog', label = 'WLOG' },
+    { key = 'j_unprv_heatdeath', label = 'Heat Death' },
+    { key = nil, label = 'None' },
+}
+UNPRV_MENU_LIST = UNPRV_MENU_CARDS
+G.FUNCS.unprv_menu_card_cycle = function(args)
+    UNPRV_CFG.menu_card = args.to_key
+end
+
+-- 疯狂模式 + 禁用小丑
+UNPRV_CFG.crazy_idx = UNPRV_CFG.crazy_idx or 1
+UNPRV_CFG.crazy = (UNPRV_CFG.crazy_idx or 1) - 1
+UNPRV_CFG.disabled = UNPRV_CFG.disabled or {}
+local unprv_calc_ref = SMODS.calculate_context
+SMODS.current_mod.optional_features = function() return { retrigger_joker = true } end
+local Card_calculate_joker_ref = Card.calculate_joker
+function Card:calculate_joker(context)
+    if context and context.retrigger_joker_check and self == context.other_card and context.other_card and context.other_card.config.center and context.other_card.config.center.mod and context.other_card.config.center.set == 'Joker' and context.other_card.config.center.mod and context.other_card.config.center.mod.id == 'unproven' and UNPRV_CFG.crazy and UNPRV_CFG.crazy > 0 then
+        return { repetitions = UNPRV_CFG.crazy }
+    end
+    return Card_calculate_joker_ref(self, context)
+end
+G.FUNCS.unprv_crazy_cycle = function(args) UNPRV_CFG.crazy = args.to_key - 1 end
+
+SMODS.current_mod.config_tab = function()
+    local labels = {}
+    for i, c in ipairs(UNPRV_MENU_CARDS) do labels[i] = c.label end
+    return {
+        n = G.UIT.ROOT,
+        config = { r = 0.1, minw = 5, align = 'tm', padding = 0.2, colour = G.C.BLACK },
+        nodes = {
+            { n = G.UIT.R, config = { align = 'cm', padding = 0.1 }, nodes = {
+                create_option_cycle({
+                    label = 'Menu Card / 主菜单展示卡',
+                    options = labels,
+                    ref_table = UNPRV_CFG,
+                    ref_value = 'menu_card',
+                    current_option = UNPRV_CFG.menu_card or 1,
+                    opt_callback = 'unprv_menu_card_cycle',
+                }),
+            } },
+            { n = G.UIT.R, config = { align = 'cm', padding = 0.1 }, nodes = {
+                create_option_cycle({
+                    label = 'Crazy Mode / 疯狂模式重触发',
+                    options = {'0','1','2','3'},
+                    ref_table = UNPRV_CFG,
+                    ref_value = 'crazy_idx',
+                    current_option = (UNPRV_CFG.crazy or 0) + 1,
+                    opt_callback = 'unprv_crazy_cycle',
+                }),
+            } },
+        },
+    }
+end
+
