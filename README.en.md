@@ -4,7 +4,7 @@
 
 A math-themed Balatro content mod: conjectures, great moments in mathematical history, entropy, memes and named numbers — the whole mathematical universe pressed into jokers.
 
-**v1.4.2**: 56 jokers + 6 consumables + a 4-voucher chain + 1 custom deck + 8 achievements. The achievement system, Prime Deck, Green–Tao Theorem, four-volume voucher chain and the legendary joker Kun are all live. v1.4.2 reworks Kun (practise with a 2+5 hand or a lone K; every scoring hand picks up the current multiplier) and adds three new custom card arts (von Neumann, Ada Lovelace, Kun). Playtesting and feedback are all welcome.
+**v1.4.3**: 56 jokers + 6 consumables + a 4-voucher chain + 1 custom deck + 8 achievements. This release brings a full card-art refresh: the `unprv_jokers` atlas grows to 90 frames (10×9), about 50 jokers get new art, and 1Q84 and wheat use their own atlases. The main menu gets a black-and-green vortex background with a configurable showcase card; a new config tab covers the showcase card and the Crazy Mode retrigger (levels 0–3, off by default); Attention Is All You Need is reworked; and The Hook blind no longer fails to settle. Playtesting and feedback are all welcome.
 
 ## Installation
 
@@ -30,7 +30,7 @@ A math-themed Balatro content mod: conjectures, great moments in mathematical hi
 
 **Addenda**: G2 in Box (chickens and rabbits in one cage), Chen Jingrun 1+2, Gauss Summation
 
-**Machines**: von Neumann (self-replication plus a 29-state tape), Ada Lovelace (pairs with von Neumann, X(1.01)^M), EDVAC (loads one program per round), Attention Is All You Need (self-attention at O(n²))
+**Machines**: von Neumann (self-replication plus a 29-state tape), Ada Lovelace (pairs with von Neumann, X(1.01)^M), EDVAC (loads one program per round), Attention Is All You Need (when another Joker triggers: +chips equal to Jokers + cards in hand, +mult equal to 1 + hands left)
 
 **Legacy chains**: Yuelü 22/7 (destroyed when surpassed → Milü enters the shop), √2 (thrown into the sea → spawns the Age of Irrationals), The Night Before the Duel (destroyed or sold → spawns Group Theory)
 
