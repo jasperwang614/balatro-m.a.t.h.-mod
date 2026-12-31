@@ -2,8 +2,8 @@
 -- 核弹级传说小丑：计分牌含 2 和 5（“两年半”）→ 本卡永久 X2.5（可叠加）
 -- 彩蛋：与 G2 in box（鸡兔同笼）同场时，每手额外练习一次（“鸡你太美”）
 
-local function unprv_kun_fmt(n)
-    local v = 2.5 ^ n
+local function unprv_kun_fmt(n, base)
+    local v = (base or 2.5) ^ n
     if v < 10000 then
         local s = string.format('%.4f', v)
         s = s:gsub('0+$', ''):gsub('%.$', '')
@@ -17,7 +17,7 @@ return {
         SMODS.Joker({
             key = 'kun',
             config = {
-                extra = { stacks = 0 },
+                extra = { stacks = 0, x_mult = 2.5 },
             },
             rarity = 4,          -- Legendary
             cost = 20,
@@ -32,10 +32,10 @@ return {
                 if (e.stacks or 0) > 0 then
                     return {
                         key = 'j_unprv_kun_count',
-                        vars = { e.stacks, unprv_kun_fmt(e.stacks) },
+                        vars = { e.stacks, unprv_kun_fmt(e.stacks, e.x_mult or 2.5), UNPRV.fmt(e.x_mult or 2.5) },
                     }
                 end
-                return {}
+                return { vars = { 0, 1, UNPRV.fmt(e.x_mult or 2.5) } }
             end,
             calculate = function(self, card, context)
                 if context.joker_main then
@@ -68,9 +68,10 @@ return {
                     end
                     -- 所有计分手牌都吃到当前倍率；2+5 手牌先练习再结算
                     if e.stacks > 0 then
+                        local base = e.x_mult or 2.5
                         return {
-                            message = practiced and msg or ('X' .. unprv_kun_fmt(e.stacks)),
-                            xmult = 2.5 ^ e.stacks,
+                            message = practiced and msg or ('X' .. unprv_kun_fmt(e.stacks, base)),
+                            xmult = base ^ e.stacks,
                             colour = G.C.XMULT,
                         }
                     end

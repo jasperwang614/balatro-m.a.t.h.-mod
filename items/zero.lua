@@ -19,10 +19,12 @@ function Game:start_run(args)
     end
 end
 
--- “零”角标贴纸：被标记的牌左上角打常驻标签，复用原版 stickers 图集 (6,0) 帧占位
+-- “零”角标贴纸：被标记的牌左上角打常驻标签（灰色大 0），
+-- 贴纸图形走自建图集 unprv_stickers 第 3 帧。
 SMODS.Sticker({
     key = 'unprv_zero',
-    pos = { x = 6, y = 0 },
+    atlas = 'unprv_stickers',
+    pos = { x = 3, y = 0 },
     badge_colour = HEX('8a8a8a'),
     prefix_config = { key = false },
     should_apply = false,
@@ -183,9 +185,9 @@ end
 return {
     SMODS.Joker({
         key = 'zero',
-        config = { extra = { used = false, count = 0 } },
-        rarity = 3,          -- Rare
-        cost = 8,
+        config = { extra = { used = false, count = 0, chips_per_zero = 25 } },
+        rarity = 2,          -- Uncommon
+        cost = 6,
         -- 占位：原版（6,4）帧，美术图集完成后换 unprv_jokers
         atlas = 'unprv_jokers',
         pos = { x = 0, y = 3 },
@@ -200,7 +202,7 @@ return {
         end,
         loc_vars = function(self, info_queue, card)
             local e = card.ability.extra
-            return { vars = { e.count, e.count * 25, e.used and localize('unprv_wlog_used') or '' } }
+            return { vars = { e.count, UNPRV.fmt(e.count * e.chips_per_zero), e.used and localize('unprv_wlog_used') or '', UNPRV.fmt(e.chips_per_zero) } }
         end,
         calculate = function(self, card, context)
             -- 回合结束重置使用次数，并清理选择状态（重置幂等，无需按回合去重）
@@ -208,11 +210,13 @@ return {
                 card.ability.extra.used = false
                 if UNPRV.zero_armed == card then unprv_zero_disarm(true) end
             end
-            -- 每零化一张牌永久 +25 筹码
+            -- 每零化一张牌永久 +chips_per_zero 筹码
             if context.joker_main and card.ability.extra.count > 0 then
+                local e = card.ability.extra
+                local chips = e.count * e.chips_per_zero
                 return {
-                    message = '+' .. (card.ability.extra.count * 25),
-                    chips = card.ability.extra.count * 25,
+                    message = '+' .. UNPRV.fmt(chips),
+                    chips = chips,
                     colour = G.C.CHIPS,
                 }
             end

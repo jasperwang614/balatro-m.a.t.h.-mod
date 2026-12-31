@@ -8,6 +8,7 @@ return {
             config = {
                 extra = {
                     step_mult = 1,
+                    x_mult_egg = 2.7,
                     steps = {
                         [2] = 1, [3] = 7, [4] = 2, [5] = 5,
                         [6] = 8, [7] = 16, [8] = 3, [9] = 19, [10] = 6,
@@ -27,7 +28,8 @@ return {
             order = 1,
 
             loc_vars = function(self, info_queue, center)
-                return { vars = { center.ability.extra.step_mult } }
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.step_mult), UNPRV.fmt(e.x_mult_egg) } }
             end,
 
             calculate = function(self, card, context)
@@ -54,9 +56,10 @@ return {
                         end
                     end
                     if has2 and has7 then
+                        local e = card.ability.extra
                         return {
-                            message = localize{ type = 'variable', key = 'a_xmult', vars = { 2.7 } },
-                            xmult = 2.7,
+                            message = localize{ type = 'variable', key = 'a_xmult', vars = { e.x_mult_egg } },
+                            xmult = e.x_mult_egg,
                             colour = G.C.MULT,
                         }
                     end
@@ -73,8 +76,8 @@ return {
                     x_mult_chen = 3,   -- 陈景润在场：效果升至 X3（1+2 定理的“助攻”）
                 },
             },
-            rarity = 2,          -- Uncommon
-            cost = 6,
+            rarity = 1,          -- Common
+            cost = 4,
             -- 占位：原版 Even Steven（偶数主题），美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -93,7 +96,7 @@ return {
                         break
                     end
                 end
-                return { vars = { x } }
+                return { vars = { UNPRV.fmt(x) } }
             end,
 
             calculate = function(self, card, context)
@@ -146,6 +149,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 3,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local has8, has9 = false, false

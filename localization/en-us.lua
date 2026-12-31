@@ -5,16 +5,16 @@ return {
                 name = "Hailstone",
                 text = {
                     "Each scoring number card gives",
-                    "{C:mult}+1{} Mult per step of its {C:attention}3n+1{} sequence",
-                    "{C:inactive}Score 2 and 7 together: {X:mult,C:white}X2.7{C:inactive} Mult{}",
+                    "{C:mult}+#1#{} Mult per step of its {C:attention}3n+1{} sequence",
+                    "{C:inactive}Score 2 and 7 together: {X:mult,C:white}X#2#{C:inactive} Mult{}",
                 },
             },
             j_unprv_pythagoras = {
                 name = "Pythagoras",
                 text = {
                     "Each {C:attention}scoring card{} gives",
-                    "{C:chips}+rank²{} Chips (A^2=196, K^2=169...)",
-                    "e.g. 5^2=25, 7^2=49",
+                    "{C:chips}+rank^#1#{} Chips (A=14: 14^#1#=#2#, K=13: 13^#1#=#3#)",
+                    "e.g. 5^#1#=#4#, 7^#1#=#5#",
                     "{C:inactive}All is number.{}",
                 },
             },
@@ -29,7 +29,7 @@ return {
             j_unprv_poincare = {
                 name = "Poincare",
                 text = {
-                    "When you play {C:attention}3{} cards: {C:mult}+#1#{} Mult",
+                    "When you play {C:attention}#3#{} cards: {C:mult}+#1#{} Mult",
                     "{C:inactive}With Perelman: {X:mult,C:white}X#2#{} instead (conjecture proven){}",
                 },
             },
@@ -37,7 +37,7 @@ return {
                 name = "Godel",
                 text = {
                     "After each hand, gain {C:mult}+#1#{} Mult",
-                    "First time Mult exceeds {C:attention}#2#{}: {X:mult,C:white}X2{}",
+                    "First time Mult exceeds {C:attention}#2#{}: {X:mult,C:white}X#3#{}",
                     "{C:inactive}This statement is unprovable.{}",
                 },
             },
@@ -55,7 +55,7 @@ return {
                 text = {
                     "For each {C:attention}mathematician{} Joker:",
                     "{C:mult}+#1#{} Mult, {C:chips}+#2#{} Chips",
-                    "End of round: {C:money}+$1{} each",
+                    "End of round: {C:money}+$#4#{} each",
                     "Mathematicians: {C:attention}#3#{}",
                     "{C:inactive}The highest honor in mathematics.{}",
                 },
@@ -91,7 +91,7 @@ return {
             j_unprv_attention = {
                 name = "Attention Is All You Need",
                 text = {
-                    "When another {C:attention}Joker{} triggers: {C:chips}+Chips{} (Jokers+hand), {C:mult}+Mult{} (1+hands left)",
+                    "When another {C:attention}Joker{} triggers: {C:chips}+Chips{} (Jokers+hand), {C:mult}+#1#×(1+hands left){}",
                     "{C:inactive}Self-attention: every position attends to all positions, O(n²){}",
                     "{C:inactive}Vaswani et al., NeurIPS 2017{}",
                 },
@@ -108,8 +108,8 @@ return {
             j_unprv_twoseven = {
                 name = "22/7",
                 text = {
-                    "If scored hand contains {C:attention}2{} and {C:attention}7{}: {X:mult,C:white}X1.5{}",
-                    "Each round, {C:attention}1/6{} chance to be surpassed and destroyed",
+                    "If scored hand contains {C:attention}2{} and {C:attention}7{}: {X:mult,C:white}X#1#{}",
+                    "Each round, {C:attention}#2#%{} chance to be surpassed and destroyed",
                     "When destroyed, {C:attention}Zu's Ratio{} enters the shop",
                     "{C:inactive}Good enough for centuries.{}",
                 },
@@ -117,8 +117,8 @@ return {
             j_unprv_sqrt2 = {
                 name = "√2",
                 text = {
-                    "Each scoring {C:attention}2{}: {X:mult,C:white}X1.414{}",
-                    "Each round, {C:attention}1/8{} chance to be thrown into the sea",
+                    "Each scoring {C:attention}2{}: {X:mult,C:white}X#1#{}",
+                    "Each round, {C:attention}#2#%{} chance to be thrown into the sea",
                     "When destroyed, generates the {C:attention}Age of Irrationals{}",
                     "{C:inactive}They threw me into the sea.{}",
                 },
@@ -126,23 +126,27 @@ return {
             j_unprv_irrational = {
                 name = "Age of Irrationals",
                 text = {
-                    "Each scoring {C:attention}even{} card (2/4/6/8/10/Q/A)",
-                    ": {X:mult,C:white}X14.1{} Mult",
+                    "Played {C:attention}odd{} cards no longer score",
+                    "For each {C:attention}odd{} card in your deck,",
+                    "even scoring cards raise their Mult & Chips",
+                    "to the {C:attention}#3#{} power once more",
+                    "Current exponent: {X:mult,C:white}^#1#{} (#2# odd cards)",
                     "{C:inactive}But the number survived.{}",
                 },
             },
             j_unprv_group_theory = {
                 name = "Group Theory",
                 text = {
-                    "When you have {C:attention}1{} hand left",
-                    "this hand: {X:mult,C:white}X5{} Mult",
+                    "For every {C:attention}#1#{} {C:attention}number cards{} (2~10)",
+                    "in your deck, gain {X:mult,C:white}X#4#{} Mult (stacking)",
+                    "Current stacks: {C:attention}#2#{} → {X:mult,C:white}X#3#{}",
                     "{C:inactive}He died. Group theory lived.{}",
                 },
             },
             j_unprv_newton = {
                 name = "Newton",
                 text = {
-                    "Gain {X:mult,C:white}X0.25{} Mult permanently each hand",
+                    "Gain {X:mult,C:white}X#2#{} Mult permanently each hand",
                     "Currently {X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}Halved while Leibniz is held{}",
                     "{C:inactive}I only picked up pebbles on the shore.{}",
@@ -151,7 +155,7 @@ return {
             j_unprv_leibniz = {
                 name = "Leibniz",
                 text = {
-                    "Gain {C:chips}+30{} Chips permanently each hand",
+                    "Gain {C:chips}+#2#{} Chips permanently each hand",
                     "Currently {C:chips}+#1#{} Chips",
                     "{C:inactive}Halved while Newton is held{}",
                     "{C:inactive}∫ and d, both from my hand.{}",
@@ -168,7 +172,7 @@ return {
                 name = "The Bernoullis",
                 text = {
                     "Today: {C:attention}Jacob Bernoulli{}",
-                    "{C:mult}+2{} Mult each hand",
+                    "{C:mult}+#1#{} Mult each hand",
                     "{C:inactive}You can never tell which one it is today.{}",
                 },
             },
@@ -176,7 +180,7 @@ return {
                 name = "The Bernoullis",
                 text = {
                     "Today: {C:attention}Johann Bernoulli{}",
-                    "If this hand scores {C:attention}0{}, recompute: {C:chips}+50{}",
+                    "If this hand scores {C:attention}0{}, recompute: {C:chips}+#3#{}",
                     "{C:inactive}You can never tell which one it is today.{}",
                 },
             },
@@ -184,7 +188,7 @@ return {
                 name = "The Bernoullis",
                 text = {
                     "Today: {C:attention}Daniel Bernoulli{}",
-                    "{C:green}50%{} chance {X:mult,C:white}X2{}, otherwise {X:mult,C:white}X0.5{}",
+                    "{C:green}50%{} chance {X:mult,C:white}X#2#{}, otherwise {X:mult,C:white}X#4#{}",
                     "{C:inactive}You can never tell which one it is today.{}",
                 },
             },
@@ -192,7 +196,7 @@ return {
                 name = "Green-Tao Theorem",
                 text = {
                     "{C:attention}3+{} prime cards in arithmetic progression",
-                    "(e.g. 3,5,7 / 3,7,J): {X:mult,C:white}X3{}",
+                    "(e.g. 3,5,7 / 3,7,J): {X:mult,C:white}X#1#{}",
                     "{C:inactive}He proved it at 29.{}",
                 },
             },
@@ -209,44 +213,44 @@ return {
                 name = "Catalan",
                 text = {
                     "If your played hand contains {C:attention}8{} and {C:attention}9{}:",
-                    "{X:mult,C:white}X4{} Mult",
+                    "{X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}2^3 and 3^2, the only consecutive powers{}",
                 },
             },
             j_unprv_shannon = {
                 name = "Shannon Entropy",
                 text = {
-                    "{C:mult}+6{} Mult for each",
+                    "{C:mult}+#1#{} Mult for each",
                     "{C:attention}distinct rank{} in played hand",
                 },
             },
             j_unprv_binary = {
                 name = "Binary",
                 text = {
-                    "Scoring {C:attention}even{} cards: {C:chips}Chips x2{} (left shift)",
-                    "Scoring {C:attention}odd{} cards: +{C:mult}1{} Mult",
+                    "Scoring {C:attention}even{} cards: {C:chips}Chips x#1#{} (left shift)",
+                    "Scoring {C:attention}odd{} cards: {C:mult}+#2#{} Mult",
                     "{C:inactive}Everything is bits.{}",
                 },
             },
             j_unprv_symmetry = {
                 name = "By Symmetry",
                 text = {
-                    "If your played cards form a {C:attention}palindrome{}",
-                    "(e.g. 5, 8, 3, 8, 5): {X:mult,C:white}X2{} Mult",
+                    "If your played cards form a {C:attention}palindrome{} ({C:attention}#2#+{} cards)",
+                    "(e.g. 5, 8, 3, 8, 5): {X:mult,C:white}X#1#{} Mult",
                 },
             },
             j_unprv_oneten = {
                 name = "1+1=10",
                 text = {
-                    "If your played hand has {C:attention}2+ Aces{}:",
-                    "each Ace gives {C:chips}+10{} Chips",
+                    "If your played hand has {C:attention}#1#+ Aces{}:",
+                    "each Ace gives {C:chips}+#2#{} Chips",
                     "{C:inactive}There are 10 kinds of people{}",
                 },
             },
             j_unprv_nines = {
                 name = "0.999... = 1",
                 text = {
-                    "If every played card is a {C:attention}9{}: {C:chips}+10{} Chips",
+                    "If every played card is a {C:attention}9{}: {C:chips}+#1#{} Chips",
                     "{C:inactive}It's a theorem. Deal with it.{}",
                 },
             },
@@ -254,7 +258,7 @@ return {
                 name = "73",
                 text = {
                     "If your played hand contains {C:attention}7{} and {C:attention}3{}:",
-                    "{X:mult,C:white}X4.73{} Mult",
+                    "{X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}73 is the best number{}",
                 },
             },
@@ -262,31 +266,31 @@ return {
                 name = "Zu's Ratio",
                 text = {
                     "If your played hand contains {C:attention}3{}, {C:attention}5{} and {C:attention}Ace{}:",
-                    "{X:mult,C:white}X1.5{} Mult",
+                    "{X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}355/113, a millennium ahead{}",
                 },
             },
             j_unprv_euler = {
                 name = "e",
                 text = {
-                    "With {C:attention}e/played cards{} chance, raise",
-                    "{C:chips}Chips{} or {C:mult}Mult{} to the power of {C:attention}e{}",
+                    "With {C:attention}#1#/played cards{} chance, raise",
+                    "{C:chips}Chips{} or {C:mult}Mult{} to the power of {C:attention}#1#{}",
                     "then multiply by {C:attention}played cards{}",
-                    "{C:inactive}2/7/A/8 guarantees; enters shop after 3 hands scoring higher in a row + $27 interest{}",
+                    "{C:inactive}2/7/A/8 guarantees; enters shop after $27 total interest{}",
                     "{C:inactive}lim(1+1/n)ⁿ, ever closer to god{}",
                 },
             },
             j_unprv_seven77 = {
                 name = "777",
                 text = {
-                    "If your played hand has {C:attention}3+ sevens{}:",
-                    "{X:mult,C:white}X7.77{} and {C:money}+$7{}",
+                    "If your played hand has {C:attention}#1#+ sevens{}:",
+                    "{X:mult,C:white}X#2#{} and {C:money}+$#3#{}",
                 },
             },
             j_unprv_oddeven = {
                 name = "Odd to Even",
                 text = {
-                    "Up to {C:attention}3{} odd cards in your first hand",
+                    "Up to {C:attention}#2#{} odd cards in your first hand",
                     "of each round gain +{C:attention}1{} rank (odds guaranteed if in deck)",
                     "gains {C:money}+$#1#{} sell value per transformed card",
                     "{C:inactive}Odd changes, even stays - check the quadrant.{}",
@@ -296,29 +300,29 @@ return {
                 name = "phi - Golden Ratio",
                 text = {
                     "If your played hand has {C:attention}consecutive Fibonacci{} ranks",
-                    "(1,2 / 2,3 / 3,5 / 5,8): {X:mult,C:white}X1.618{} Mult",
+                    "(1,2 / 2,3 / 3,5 / 5,8): {X:mult,C:white}X#1#{} Mult",
                 },
             },
             j_unprv_montecarlo = {
                 name = "Monte Carlo",
                 text = {
                     "Randomly darts to estimate {C:attention}pi{} each hand",
-                    "closer estimate = higher Mult (up to {X:mult,C:white}X3{})",
+                    "closer estimate = higher Mult (up to {X:mult,C:white}X#1#{})",
                     "{C:inactive}Calculating pi in a casino. On theme.{}",
                 },
             },
             j_unprv_point24 = {
                 name = "24 Game",
                 text = {
-                    "If 4 of your played cards can make",
-                    "{C:attention}24{} with +-x/: {X:mult,C:white}X2.4{} Mult",
+                    "If #1# of your played cards can make",
+                    "{C:attention}24{} with +-x/: {X:mult,C:white}X#2#{} Mult",
                 },
             },
             j_unprv_pareto = {
                 name = "Pareto",
                 text = {
                     "If you play exactly {C:attention}1{} card:",
-                    "{X:mult,C:white}X4{} Mult",
+                    "{X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}20% of the cards do 80% of the work.{}",
                 },
             },
@@ -326,7 +330,7 @@ return {
                 name = "Central Limit Theorem",
                 text = {
                     "Ranks closer to the {C:attention}mean (7){} give more Mult",
-                    "7: +8, 6/8: +6, 5/9: +4, 4/10: +2",
+                    "7: +#1#, 6/8: +#2#, 5/9: +#3#, 4/10: +#4#",
                     "{C:inactive}With enough samples, the world is a bell curve.{}",
                 },
             },
@@ -341,7 +345,7 @@ return {
                 text = {
                     "Scoring hand contains {C:attention}2{} and {C:attention}5{},",
                     "or a lone {C:attention}K{}: practice once",
-                    "Each practice permanently {X:mult,C:white}X2.5{}",
+                    "Each practice permanently {X:mult,C:white}X#3#{}",
                     "All scoring hands gain the current multiplier",
                     "With {C:attention}G2 in box{}: practice one extra time",
                     "{C:inactive}An individual trainee with two and a half years of practice.......{}",
@@ -352,7 +356,7 @@ return {
                 text = {
                     "Scoring hand contains {C:attention}2{} and {C:attention}5{},",
                     "or a lone {C:attention}K{}: practice once",
-                    "Each practice permanently {X:mult,C:white}X2.5{}",
+                    "Each practice permanently {X:mult,C:white}X#3#{}",
                     "Practiced {C:attention}#1#{} times · current {X:mult,C:white}X#2#{}",
                     "All scoring hands gain the current multiplier",
                     "With {C:attention}G2 in box{}: practice one extra time",
@@ -363,7 +367,7 @@ return {
                 name = "1729",
                 text = {
                     "If your played hand contains {C:attention}1, 7, 2, 9{}:",
-                    "{X:mult,C:white}X17.29{} Mult",
+                    "{X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}The taxicab number: two cubes, two ways.{}",
                 },
             },
@@ -379,7 +383,7 @@ return {
                 name = "Heat Death",
                 text = {
                     "First hand each round gains a random",
-                    "{X:mult,C:white}X4{}-{X:mult,C:white}X12{} Mult, halving",
+                    "{X:mult,C:white}X#1#{}-{X:mult,C:white}X#2#{} Mult, ×#3#",
                     "each hand after (min {X:mult,C:white}X1{})",
                     "{C:inactive}All temperature differences will fade.{}",
                 },
@@ -387,31 +391,28 @@ return {
             j_unprv_wheat = {
                 name = "Wheat on Chessboard",
                 text = {
-                    "{C:mult}+1{} Mult, {C:attention}doubling{} each round",
-                    "at {C:attention}64{} it is seized: {C:money}+$64{}",
+                    "{C:mult}+#1#{} Mult, {C:attention}×#2#{} each round",
+                    "at {C:attention}#3#{} it is seized: {C:money}+$#4#{}",
                     "{C:inactive}The king thought he got a deal.{}",
                 },
             },
             j_unprv_margin = {
                 name = "Fermat's Margin",
                 text = {
-                    "I have a truly marvelous proof",
-                    "which this margin is too narrow to contain.",
-                },
-            },
-            j_unprv_margin_proven = {
-                name = "Fermat's Margin",
-                text = {
-                    "If your played hand contains a {C:attention}Pythagorean triple{}",
-                    "(e.g. 3, 4, 5): {X:mult,C:white}X#1#{} Mult",
-                    "{C:inactive}Proven by Wiles: a^2+b^2=c^2{}",
+                    "Each time your {C:attention}discards + hands{} left drops",
+                    "{C:attention}1{} below the value at blind selection:",
+                    "gain {C:chips}+#1#{} Chips and",
+                    "{C:mult}+used^(#2# + used×#3#){} Mult",
+                    "Used this round: {C:attention}#4#{}",
+                    "This hand: {C:chips}+#5#{} Chips, {C:mult}+#6#{} Mult",
+                    "{C:inactive}I have a truly marvelous proof, but this margin is too narrow.{}",
                 },
             },
             j_unprv_wiles = {
                 name = "Wiles",
                 text = {
                     "If your played hand contains a {C:attention}Pythagorean triple{}:",
-                    "{X:mult,C:white}X2{} Mult",
+                    "{X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}Fermat couldn't fit it; Wiles wrote 108 pages.{}",
                 },
             },
@@ -448,7 +449,7 @@ return {
                 name = "Galois' Last Night",
                 text = {
                     "If you only have {C:attention}1{} hand left:",
-                    "this hand gains {X:mult,C:white}X3{} Mult",
+                    "this hand gains {X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}I have no time.{}",
                 },
             },
@@ -472,9 +473,9 @@ return {
             j_unprv_maxwell = {
                 name = "Maxwell's Demon",
                 text = {
-                    "If your {C:attention}5{} scoring cards are strictly",
+                    "If your {C:attention}#1#{} scoring cards are strictly",
                     "{C:attention}monotonic{} in rank (up or down):",
-                    "{X:mult,C:white}X4{} Mult",
+                    "{X:mult,C:white}X#2#{} Mult",
                     "{C:inactive}It sits at the gate, letting only the fast through.{}",
                 },
             },
@@ -482,15 +483,15 @@ return {
                 name = "Notice That...",
                 text = {
                     "Each round, randomly {C:attention}notice{} 1 card",
-                    "in your hand. It scores {X:mult,C:white}X2{} this round",
+                    "in your hand. It scores {X:mult,C:white}X#1#{} this round",
                     "{C:inactive}Notice: this card can win.{}",
                 },
             },
             j_unprv_kaprekar = {
                 name = "6174",
                 text = {
-                    "Rearrange your {C:attention}4{} scoring cards:",
-                    "descending - ascending, {C:chips}÷100{} Chips",
+                    "Rearrange your {C:attention}#3#{} scoring cards:",
+                    "descending - ascending, {C:chips}÷#2#{} Chips",
                     "Play 6, 1, 7, 4: {X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}Every 4-digit number falls into the hole.{}",
                 },
@@ -509,8 +510,8 @@ return {
                 text = {
                     "{C:attention}Cannot be sold{}",
                     "Interest and skipped blind rewards are refused:",
-                    "each {C:money}$1{} → {C:mult}+2{} Mult",
-                    "Refuse {C:money}$100{} total → {X:mult,C:white}X10000{} Mult",
+                    "each {C:money}$1{} → {C:mult}+#3#{} Mult",
+                    "Refuse {C:money}$#4#{} total → {X:mult,C:white}X#5#{} Mult",
                     "Refused {C:money}$#1#{} · {C:mult}+#2#{} Mult",
                     "{C:inactive}I don't need to be recognized.{}",
                 },
@@ -519,7 +520,7 @@ return {
                 name = "Calabi–Yau Manifold",
                 text = {
                     "Each round, rotate to a new \"view\":",
-                    "{C:chips}+100{} Chips → {C:mult}+20{} Mult → {X:mult,C:white}X2{} Mult → {C:money}+$8{}",
+                    "{C:chips}+#2#{} Chips → {C:mult}+#3#{} Mult → {X:mult,C:white}X#4#{} Mult → {C:money}+$#5#{}",
                     "Current view: #1#",
                     "「落花人獨立，微雨燕雙飛。」",
                 },
@@ -530,10 +531,100 @@ return {
                     "Once per round: {C:attention}click this joker{}, then click",
                     "a card in hand to make it {C:attention}nonexistent{}:",
                     "counts as {C:attention}any rank{} for hand type, never scores",
-                    "Each zeroed card: permanent {C:chips}+25{} Chips",
+                    "Each zeroed card: permanent {C:chips}+#4#{} Chips",
                     "Zeroed {C:attention}#1#{} · {C:chips}+#2#{} Chips",
                     "{C:red}#3#{}",
                     "{C:inactive}Florence once banned this number by law.{}",
+                },
+            },
+            j_unprv_goodstein = {
+                name = "Goodstein's Theorem",
+                text = {
+                    "Each hand scored: current {C:mult}Mult{} becomes",
+                    "{C:mult}Mult^Mult{} (e.g. X10 → 10^{10})",
+                    "{C:inactive}The sequence always hits zero. Nobody lives long enough to see it.{}",
+                },
+            },
+            j_unprv_wilson = {
+                name = "Wilson's Theorem",
+                text = {
+                    "Each {C:attention}scoring card{} gives",
+                    "{X:mult,C:white}X(rank!){}: 5!=X120, 10!=X3.6e6",
+                    "J=X4.0e7, Q=X4.8e8, K(13)!=X6.2e9",
+                    "A counts as 1! (no effect)",
+                    "{C:inactive}(p−1)! ≡ −1 (mod p): factorial is a primality test.{}",
+                },
+            },
+            j_unprv_monster = {
+                name = "Monster Group",
+                text = {
+                    "For every {C:attention}#3#{} number card (2~10) in your deck:",
+                    "this Joker gains {X:mult,C:white}X#4#{} (multiplicative)",
+                    "Now {C:attention}#1#{} cards → {X:mult,C:white}X#2#{}",
+                    "{C:inactive}A 196884-dimensional monster is watching your deck.{}",
+                },
+            },
+            j_unprv_weierstrass = {
+                name = "Weierstrass Function",
+                text = {
+                    "Each scoring {C:attention}3{}: {X:mult,C:white}X#1#{} Mult",
+                    "With {C:attention}e{} (Euler) on the field: {X:mult,C:white}X#2#{}",
+                    "All {C:attention}scoring cards{} retrigger {C:attention}#3#{} times",
+                    "Play {C:attention}3{} and {C:attention}A{} with e:",
+                    "an extra {X:mult,C:white}X#4#{}",
+                    "{C:inactive}Continuous everywhere, differentiable nowhere.{}",
+                },
+            },
+            j_unprv_vitali = {
+                name = "Vitali Set",
+                text = {
+                    "Each card played is {C:attention}duplicated{} into",
+                    "your deck permanently",
+                    "Each card added to your deck: this Joker",
+                    "permanently gains {X:mult,C:white}+#1#{} Mult (now {X:mult,C:white}X#2#{})",
+                    "{C:attention}Activate{} (once per run · #3#):",
+                    "copy every card in your deck into your draw pile",
+                    "{C:inactive}The Axiom of Choice says: this set has no volume.{}",
+                },
+            },
+            j_unprv_galileo = {
+                name = "Galileo's Paradox",
+                text = {
+                    "{C:attention}+#1#{} Joker slots, {C:attention}+#2#{} hand size",
+                    "Each hand played, a random card in hand",
+                    "gains a {C:dark_edition}Polychrome{} edition",
+                    "{C:inactive}The whole is as large as its proper part — so take it all.{}",
+                },
+            },
+            j_unprv_bertrand = {
+                name = "Bertrand's Paradox",
+                text = {
+                    "All {C:attention}probability checks{} this run succeed",
+                    "(Lucky Cards, Bloodstone, 8 Ball, e triggers...)",
+                    "Self-destructive rolls never trigger",
+                    "{C:inactive}The answer depends on how you choose — now you choose.{}",
+                },
+            },
+            j_unprv_unproven_chaos = {
+                name = "Unproven Chaos",
+                text = {
+                    "When you fall short of the Blind and the run would end, {C:attention}it doesn't{}:",
+                    "randomly and {C:attention}permanently destroy{} 1 other Joker",
+                    "(never itself; Eternal Jokers are spared)",
+                    "If there is no other Joker to destroy, randomly destroy 1 {C:attention}Consumable{} instead",
+                    "If neither exists, the run ends as usual",
+                    "{C:inactive}If nobody has disproved you yet, you haven't lost.{}",
+                },
+                unlock = {
+                    "Hold 3 {C:attention}Paradox{} Jokers at once in a single run",
+                },
+            },
+            j_unprv_variable = {
+                name = "Variable",
+                text = {
+                    "Each {C:attention}Joker{} rolled in the shop has a {C:green}#1#%{} chance",
+                    "to be a {C:attention}Legendary{} Joker (any Legendary)",
+                    "{C:inactive}Turn a constant into a variable and the answer is no longer unique.{}",
                 },
             },
         },
@@ -541,8 +632,11 @@ return {
             c_unprv_entropy = {
                 name = "Entropy",
                 text = {
-                    "Your next hand this round:",
-                    "High Card {X:mult,C:white}X3{}, Pair {X:mult,C:white}X2{}",
+                    "Select a {C:attention}Joker{}: roll a random multiplier",
+                    "({C:attention}1~100{} natural numbers, or a rare {C:attention}0.1{})",
+                    "and multiply {C:attention}all of its numbers{} by it",
+                    "(Mult, Chips, per-N count targets, etc.) — {C:attention}×0.1{} turns",
+                    "\"every 5 cards\" into \"every 0.5 cards\"",
                     "{C:inactive}The universe tends toward disorder. You are no exception.{}",
                 },
             },
@@ -585,8 +679,27 @@ return {
                 name = "Russell's Letter",
                 text = {
                     "Make {C:attention}1{} Joker fail for {C:attention}1{} round",
-                    "Your next hand: {X:mult,C:white}X2{} Mult",
+                    "Your next hand: {X:mult,C:white}X#1#{} Mult",
                     "{C:inactive}Dear Frege, regrettably I must inform you...{}",
+                },
+            },
+            c_unprv_counterexample = {
+                name = "Counterexample",
+                text = {
+                    "Permanently destroy all your {C:attention}Jokers{} (except Eternal)",
+                    "Create a random {C:attention}Paradox{} Joker",
+                    "{C:inactive}To refute a conjecture, all you need is one counterexample.{}",
+                },
+            },
+        },
+        Back = {
+            b_unprv_prime = {
+                name = "Prime Deck",
+                text = {
+                    "Only {C:attention}24{} prime cards",
+                    "(2/3/5/7/J/K × four suits)",
+                    "Start with {C:attention}Goldbach's Conjecture{}",
+                    "{C:inactive}Primes are the loneliest numbers.{}",
                 },
             },
         },
@@ -600,6 +713,37 @@ return {
             },
         },
         Other = {
+            unprv_notice = {
+                name = "Noticed",
+                text = {
+                    "This round, this card scores with",
+                    "the {X:mult,C:white}X{} Mult bonus from Noticed",
+                    "{C:inactive}Removed at end of round{}",
+                },
+            },
+            unprv_letter = {
+                name = "Voided",
+                text = {
+                    "This Joker is disabled for this round",
+                    "{C:inactive}Cleared at end of round{}",
+                },
+            },
+            unprv_draft = {
+                name = "Draft",
+                text = {
+                    "When next played, copies the rank",
+                    "of a random other card in the played hand",
+                    "{C:inactive}Reverts after scoring; the deck is unchanged{}",
+                },
+            },
+            unprv_zero = {
+                name = "Nonexistent",
+                text = {
+                    "This card never scores and never triggers",
+                    "\"each scoring card\" effects",
+                    "Still counts as any rank for poker hands",
+                },
+            },
             p_unprv_mathpack = {
                 name = "Math Joker Pack",
                 text = {
@@ -615,54 +759,45 @@ return {
                 },
             },
         },
-        Back = {
-            b_unprv_prime = {
-                name = "Prime Deck",
-                text = {
-                    "Only {C:attention}24{} prime cards",
-                    "(2/3/5/7/J/K × four suits)",
-                    "Start with {C:attention}Goldbach's Conjecture{}",
-                    "{C:inactive}Primes are the loneliest numbers.{}",
-                },
-            },
-        },
         Voucher = {
-            v_unprv_elements = {
-                name = "The Elements",
-                text = {
-                    "{C:attention}+1{} Hand Size",
-                    "{C:inactive}Thirteen books, two thousand years of textbooks.{}",
-                },
-            },
             v_unprv_disquisitiones = {
-                name = "Disquisitiones",
+                name = "Accumulator",
                 text = {
-                    "Each scoring {C:attention}prime{} card:",
-                    "{C:mult}+4{} Mult",
-                    "{C:inactive}Requires The Elements{}",
-                    "{C:inactive}Mathematics is the queen of sciences; number theory, its crown.{}",
+                    "Each scoring card: {C:mult}+#1#{} Mult (any rank or suit)",
+                    "Every {C:attention}#3#{} cards scored this run permanently adds {C:attention}+1{}",
+                    "({C:attention}#2#/#3#{} so far)",
+                    "{C:inactive}I want it all!{}",
                 },
             },
             v_unprv_principia = {
-                name = "Principia Mathematica",
+                name = "Ji Ji Fu Ji Ji",
                 text = {
-                    "All {C:attention}Aces{} score {C:chips}+2{} Chips",
-                    "{C:inactive}Volume III, page 362:{}",
-                    "{C:inactive}By this proposition, 1+1=2.{}",
-                    "{C:inactive}Q.E.D.{}",
+                    "If every played card is a {C:attention}number card{} (2~10),",
+                    "the whole hand {C:attention}scores twice{}: cards, Jokers",
+                    "and {C:attention}X-multipliers{} all trigger again",
+                    "{C:inactive}Integrate, integrate, integrate again.{}",
                 },
             },
             v_unprv_geb = {
-                name = "GEB",
+                name = "Strange Loop",
                 text = {
-                    "All {C:attention}Aces{} score {X:mult,C:white}X2{}",
-                    "{C:inactive}Requires Principia Mathematica{}",
-                    "{C:inactive}Strange loops, everywhere.{}",
+                    "After each {C:attention}consumable{} used,",
+                    "regenerate a {C:attention}copy of itself{}",
+                    "Works for Tarot, Planet, Spectral and mod consumables",
+                    "{C:inactive}W-w-who slipped this to me?{}",
                 },
             },
         },
     },
     misc = {
+        labels = {
+            k_unprv_paradox = "Paradox",
+            k_unproven = "unproven",
+            unprv_notice = "Noticed",
+            unprv_letter = "Voided",
+            unprv_draft = "Draft",
+            unprv_zero = "Nonexistent",
+        },
         challenge_names = {
             c_unprv_tour = "The Unproven Journey",
         },
@@ -699,8 +834,15 @@ return {
             },
         },
         dictionary = {
+            k_unproven = "unproven",
+            unprv_chaos_saved = "Unproven Chaos!",
             unprv_e_chips = "Chips^e",
             unprv_e_mult = "Mult^e",
+            unprv_irr_pow = "Mult & Chips ^#1#",
+            unprv_margin_used = "#1# used",
+            unprv_vitali_activate = "Activate",
+            unprv_vitali_ready = "ready",
+            unprv_vitali_spent = "used",
             unprv_wlog_title = "Set this card to...",
             unprv_wlog_target = "Pick a rank (2~A)",
             unprv_wlog_hint = "Select a card in hand",
@@ -708,13 +850,14 @@ return {
             unprv_wlog_done = "Set to",
             unprv_wlog_cancel = "Cancel",
             unprv_wlog_canceled = "Cancelled",
-            unprv_calabiyau_v0 = "+100 Chips",
-            unprv_calabiyau_v1 = "+20 Mult",
-            unprv_calabiyau_v2 = "X2 Mult",
-            unprv_calabiyau_v3 = "+$8",
+            unprv_calabiyau_v0 = "+#1# Chips",
+            unprv_calabiyau_v1 = "+#1# Mult",
+            unprv_calabiyau_v2 = "X#1# Mult",
+            unprv_calabiyau_v3 = "+$#1#",
             unprv_zero_done = "Made it nonexistent",
             unprv_zero_already = "Already nonexistent",
-            unprv_entropy_pending = "Entropy building",
+            unprv_entropy_roll = "Entropy ×#1#",
+            unprv_entropy_none = "Nothing to scramble",
             unprv_russell_pending = "Letter sent. Logic is broken.",
             k_booster_group_p_unprv_mathpack = "Math Joker Pack",
             k_booster_group_p_unprv_mega_mathpack = "Mega Math Joker Pack",

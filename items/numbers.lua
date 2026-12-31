@@ -31,7 +31,7 @@ return {
         SMODS.Joker({
             key = "seven77",
             config = {
-                extra = { x_mult = 7.77, money = 7 },
+                extra = { x_mult = 7.77, money = 7, need = 3 },
             },
             rarity = 2,          -- Uncommon
             cost = 6,
@@ -41,6 +41,10 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 10,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.need), UNPRV.fmt(e.x_mult), tostring(math.floor(e.money + 0.5)) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local sevens = 0
@@ -49,11 +53,13 @@ return {
                             sevens = sevens + 1
                         end
                     end
-                    if sevens >= 3 then
+                    local e = card.ability.extra
+                    if sevens >= e.need then
+                        local money = math.floor(e.money + 0.5)
                         return {
-                            message = "X" .. card.ability.extra.x_mult .. " +$" .. card.ability.extra.money,
-                            xmult = card.ability.extra.x_mult,
-                            dollars = card.ability.extra.money,
+                            message = "X" .. UNPRV.fmt(e.x_mult) .. " +$" .. money,
+                            xmult = e.x_mult,
+                            dollars = money,
                             colour = G.C.MULT,
                         }
                     end
@@ -65,8 +71,8 @@ return {
             config = {
                 extra = { x_mult = 1.618 },
             },
-            rarity = 2,          -- Uncommon
-            cost = 6,
+            rarity = 1,          -- Common
+            cost = 4,
             atlas = 'unprv_jokers',
             pos = { x = 7, y = 7 },
             soul_pos = { x = 9, y = 7 },
@@ -74,6 +80,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 11,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 -- 斐波那契连续两项：A(1),2 / 2,3 / 3,5 / 5,8
                 if context.joker_main then
@@ -97,7 +106,7 @@ return {
         SMODS.Joker({
             key = "point24",
             config = {
-                extra = { x_mult = 2.4 },
+                extra = { x_mult = 2.4, min_cards = 4 },
             },
             rarity = 2,          -- Uncommon
             cost = 6,
@@ -108,6 +117,12 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 12,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                -- 24 点至少要 4 个数；min_cards 被调到 4 以下时实际门槛仍是 4
+                local need = math.max(4, math.ceil((e.min_cards or 4) - 1e-9))
+                return { vars = { tostring(need), UNPRV.fmt(e.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local vals = {}
@@ -116,7 +131,8 @@ return {
                         vals[#vals + 1] = (id == 14) and 1 or id
                     end
                     local n = #vals
-                    if n >= 4 then
+                    local e = card.ability.extra
+                    if n >= 4 and n >= (e.min_cards or 4) then
                         for i = 1, n do
                             for j = i + 1, n do
                                 for k = j + 1, n do
@@ -151,6 +167,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 13,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 -- 1729 = 1,7,2,9（A 记 1）
                 if context.joker_main then
@@ -171,10 +190,10 @@ return {
         SMODS.Joker({
             key = "wheat",
             config = {
-                extra = { mult = 1, limit = 64, money = 64, counted_round = 0 },
+                extra = { mult = 1, limit = 64, money = 64, double = 2, counted_round = 0 },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             atlas = 'unprv_wheat',
             pos = { x = 0, y = 0 },
             display_size = { w = 85, h = 114 },
@@ -182,6 +201,10 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 14,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.mult), UNPRV.fmt(e.double or 2), UNPRV.fmt(e.limit), tostring(math.floor((e.money or 0) + 0.5)) } }
+            end,
             calculate = function(self, card, context)
                 -- 棋盘麦粒：+1 倍率每回合翻倍；达到 64 被国库没收（销毁 +$64）
                 if context.joker_main then
@@ -196,10 +219,11 @@ return {
                     local e = card.ability.extra
                     if e.counted_round ~= G.GAME.round then
                         e.counted_round = G.GAME.round
-                        local new_mult = e.mult * 2
+                        local new_mult = e.mult * (e.double or 2)
                         if new_mult >= e.limit then
-                            ease_dollars(e.money)
-                            card_eval_status_text(card, 'extra', nil, nil, nil, { message = "+$" .. e.money, colour = G.C.MONEY })
+                            local money = math.floor(e.money + 0.5)
+                            ease_dollars(money)
+                            card_eval_status_text(card, 'extra', nil, nil, nil, { message = "+$" .. money, colour = G.C.MONEY })
                             G.E_MANAGER:add_event(Event({
                                 func = function()
                                     play_sound('tarot1')
@@ -228,7 +252,7 @@ return {
         SMODS.Joker({
             key = "kaprekar",
             config = {
-                extra = { divide = 100, egg_mult = 6.174 },
+                extra = { divide = 100, egg_mult = 6.174, count = 4 },
             },
             rarity = 2,          -- Uncommon
             cost = 6,
@@ -241,7 +265,10 @@ return {
             perishable_compat = true,
             order = 15,
             loc_vars = function(self, info_queue, center)
-                return { vars = { center.ability.extra.egg_mult } }
+                local e = center.ability.extra
+                -- count 被调到非整数时按「至少凑够」算：与 UNPRV.count_hit 的实际门槛对齐
+                local need = math.max(2, math.ceil((e.count or 4) - 1e-9))
+                return { vars = { UNPRV.fmt(e.egg_mult), UNPRV.fmt(e.divide), tostring(need) } }
             end,
             calculate = function(self, card, context)
                 -- 6174：4 张计分牌重排（降序−升序）÷100 转筹码；
@@ -253,7 +280,7 @@ return {
                     for _, c in ipairs(context.scoring_hand) do
                         ids[#ids + 1] = c:get_id()
                     end
-                    if #ids == 4 then
+                    if UNPRV.count_hit(#ids, e.count or 4) and #ids >= 2 then
                         table.sort(ids)
                         local asc, desc = 0, 0
                         for _, v in ipairs(ids) do
@@ -285,7 +312,7 @@ return {
                             msg[#msg + 1] = "+" .. number_format(chips)
                         end
                         if xmult then
-                            msg[#msg + 1] = "X" .. xmult
+                            msg[#msg + 1] = "X" .. UNPRV.fmt(xmult)
                         end
                         return {
                             message = table.concat(msg, " "),

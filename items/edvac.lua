@@ -56,8 +56,8 @@ return {
             config = {
                 extra = { program = nil },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             -- 占位：原版（9,1）帧，美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },

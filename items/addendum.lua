@@ -27,8 +27,8 @@ local function unprv_add_prime_card()
         key_append = "unprv_chen",
     })
     if new_card then
-        new_card:add_to_deck()
-        G.hand:emplace(new_card)
+        -- 同步 G.playing_cards 与牌堆上限（否则牌堆显示 x:52）
+        UNPRV.deck_add_card(new_card, G.hand)
     end
 end
 
@@ -76,10 +76,10 @@ return {
                     rabbit_floor = 1,         -- 每只兔：X(1+兔)
                 },
             },
-            rarity = 3,          -- Rare（数值草案，实测后可调）
-            cost = 8,
-            -- 占位：原版图集（5,3）帧，美术图集完成后换 unprv_jokers
-            pos = { x = 5, y = 3 },
+            rarity = 2,          -- Uncommon（数值草案，实测后可调）
+            cost = 6,
+            atlas = 'unprv_misc',
+            pos = { x = 0, y = 0 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
@@ -121,8 +121,8 @@ return {
                     goldbach_combo_mult = 3,   -- 哥德巴赫本体升至 X3
                 },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             -- 占位：原版图集（6,10）帧，美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -171,8 +171,8 @@ return {
                     x_mult = 1.5,    -- 挂钩 15：X1.5
                 },
             },
-            rarity = 2,          -- Uncommon（小牌流基调卡）
-            cost = 6,
+            rarity = 1,          -- Common（小牌流基调卡）
+            cost = 4,
             -- 占位：原版图集（2,5）帧，美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },

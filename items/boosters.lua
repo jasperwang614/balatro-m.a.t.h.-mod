@@ -9,7 +9,7 @@ local MATH_POOL = {
     'j_unprv_binary', 'j_unprv_heatdeath', 'j_unprv_maxwell',
     'j_unprv_notice', 'j_unprv_wlog', 'j_unprv_symmetry',
     'j_unprv_oneten', 'j_unprv_nines', 'j_unprv_montecarlo',
-    'j_unprv_seventythree', 'j_unprv_oddeven', 'j_unprv_euler',
+    'j_unprv_seventythree', 'j_unprv_oddeven',
     'j_unprv_zero', 'j_unprv_wheat', 'j_unprv_kaprekar',
     'j_unprv_phi', 'j_unprv_seven77', 'j_unprv_point24',
     'j_unprv_g2inbox', 'j_unprv_chen', 'j_unprv_gauss',
@@ -24,12 +24,25 @@ local MATH_POOL = {
 }
 
 local function unprv_pick_math_joker()
-    -- 跳过被商店门槛 ban 的卡（如 e：3 手递增 + 27 利息后才解禁），
-    -- 否则 create_card 的 forced_key 走随机池分支会因 _type=nil 崩溃
+    -- 跳过被商店门槛 ban 的卡，
+    -- 否则 create_card 的 forced_key 走随机池分支会因 _type=nil 崩溃；
+    -- 同时跳过传奇（rarity == 4）：传奇只从原版「灵魂」等渠道出，不进数学小丑包。
     local pool = {}
     for _, key in ipairs(MATH_POOL) do
-        if not (G.GAME and G.GAME.banned_keys and G.GAME.banned_keys[key]) then
+        local center = G.P_CENTERS and G.P_CENTERS[key]
+        if center and center.rarity ~= 4
+            and not (G.GAME and G.GAME.banned_keys and G.GAME.banned_keys[key]) then
             pool[#pool + 1] = key
+        end
+    end
+    if #pool == 0 then
+        -- 兜底：哪怕卡池被 ban 空/全传奇，也绝不回退到传奇
+        for _, key in ipairs(MATH_POOL) do
+            local center = G.P_CENTERS and G.P_CENTERS[key]
+            if center and center.rarity ~= 4 then
+                pool[#pool + 1] = key
+                break
+            end
         end
     end
     if #pool == 0 then
@@ -55,8 +68,9 @@ return {
             config = { extra = 3, choose = 1 },
             weight = 1,
             cost = 4,
-            -- 占位：原版 Buffoon Pack 帧
-            pos = { x = 0, y = 8 },
+            -- 卡面：unprv_boosters 帧 (0,0) 翡翠绿「Unproven」包
+            atlas = 'unprv_boosters',
+            pos = { x = 0, y = 0 },
             create_card = function(self, card, i)
                 if i == 1 then
                     unprv_mathpack_opened()
@@ -69,8 +83,9 @@ return {
             config = { extra = 5, choose = 2 },
             weight = 1,
             cost = 8,
-            -- 占位：原版 Mega Buffoon Pack 帧
-            pos = { x = 3, y = 8 },
+            -- 卡面：unprv_boosters 帧 (1,0) 紫色「Unproven Plus」包
+            atlas = 'unprv_boosters',
+            pos = { x = 1, y = 0 },
             create_card = function(self, card, i)
                 if i == 1 then
                     unprv_mathpack_opened()

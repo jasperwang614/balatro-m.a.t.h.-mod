@@ -9,8 +9,8 @@ return {
             config = {
                 extra = { mult = 8, base = 1.01 },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             atlas = 'unprv_jokers',
             pos = { x = 3, y = 0 },
             blueprint_compat = true,
@@ -19,12 +19,15 @@ return {
             order = 37,
             loc_vars = function(self, info_queue, center)
                 local e = center.ability.extra
-                return { vars = { e.mult, e.base } }
+                -- base 对档位很敏感（X(base^M)），单独保留 4 位小数
+                local b = string.format('%.4f', e.base):gsub('0+$', ''):gsub('%.$', '')
+                return { vars = { UNPRV.fmt(e.mult), b } }
             end,
             calculate = function(self, card, context)
-                -- 基础效果：每手牌 +8 倍率（她写下了第一个算法）
+                -- 基础效果：每手牌 +mult 倍率（她写下了第一个算法）
                 -- 找场上的冯·诺依曼本体（无词条的那张，累计倍率存在它身上）
                 if context.joker_main then
+                    local e = card.ability.extra
                     local vn = nil
                     for _, j in ipairs(G.jokers and G.jokers.cards or {}) do
                         if j.config.center.key == 'j_unprv_vonneumann' and not j.ability.extra.augment then
@@ -35,18 +38,18 @@ return {
                     if vn then
                         local m = vn.ability.extra.mult or 0
                         if m > 0 then
-                            local x = card.ability.extra.base ^ m
+                            local x = e.base ^ m
                             return {
-                                message = '+8 / X' .. string.format('%.2f', x),
-                                mult = card.ability.extra.mult,
+                                message = '+' .. UNPRV.fmt(e.mult) .. ' / X' .. string.format('%.2f', x),
+                                mult = e.mult,
                                 xmult = x,
                                 colour = G.C.XMULT,
                             }
                         end
                     end
                     return {
-                        message = '+' .. card.ability.extra.mult,
-                        mult = card.ability.extra.mult,
+                        message = '+' .. UNPRV.fmt(e.mult),
+                        mult = e.mult,
                         colour = G.C.MULT,
                     }
                 end

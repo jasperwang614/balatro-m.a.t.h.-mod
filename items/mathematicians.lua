@@ -70,7 +70,7 @@ return {
         SMODS.Joker({
             key = "pythagoras",
             config = {
-                extra = {},
+                extra = { exp = 2 },
             },
             rarity = 3,          -- Rare
             cost = 8,
@@ -82,14 +82,18 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 30,
+            loc_vars = function(self, info_queue, center)
+                local exp = center.ability.extra.exp or 2
+                return { vars = { UNPRV.fmt(exp), UNPRV.fmt(14 ^ exp), UNPRV.fmt(13 ^ exp), UNPRV.fmt(5 ^ exp), UNPRV.fmt(7 ^ exp) } }
+            end,
             calculate = function(self, card, context)
-                -- 每张计分牌 + 点数² 筹码（A=14 → 196、K=13 → 169）
+                -- 每张计分牌 + 点数^exp 筹码（默认 exp=2：A=14 → 196、K=13 → 169）
                 if context.individual and context.cardarea == G.play then
                     local id = context.other_card:get_id()
                     if id then
-                        local chips = id * id
+                        local chips = id ^ (card.ability.extra.exp or 2)
                         return {
-                            message = "+" .. chips,
+                            message = "+" .. UNPRV.fmt(chips),
                             chips = chips,
                             colour = G.C.CHIPS,
                         }
@@ -113,7 +117,7 @@ return {
             perishable_compat = true,
             order = 31,
             loc_vars = function(self, info_queue, center)
-                return { vars = { center.ability.extra.mult_per_card } }
+                return { vars = { UNPRV.fmt(center.ability.extra.mult_per_card) } }
             end,
             calculate = function(self, card, context)
                 -- 黎曼和：每手牌结束 +10 倍率 × 本手牌张数（积分累加）
@@ -135,10 +139,10 @@ return {
         SMODS.Joker({
             key = "poincare",
             config = {
-                extra = { mult = 25, x_mult = 2 },
+                extra = { mult = 25, x_mult = 2, count = 3 },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             -- 占位：原版图集（9,0）帧，美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -148,12 +152,14 @@ return {
             perishable_compat = true,
             order = 32,
             loc_vars = function(self, info_queue, center)
-                return { vars = { center.ability.extra.mult, center.ability.extra.x_mult } }
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.mult), UNPRV.fmt(e.x_mult), UNPRV.fmt(e.count or 3) } }
             end,
             calculate = function(self, card, context)
-                -- 打出 3 张牌时 +25 倍率；佩雷尔曼在场则 X2
+                -- 打出 count 张牌时 +mult 倍率；佩雷尔曼在场则 X x_mult
                 if context.joker_main then
-                    if #(context.full_hand or {}) == 3 then
+                    local e = card.ability.extra
+                    if UNPRV.count_hit(#(context.full_hand or {}), e.count or 3) then
                         if unprv_has_joker("j_unprv_perelman") then
                             return {
                                 message = localize{ type = 'variable', key = 'a_xmult', vars = { card.ability.extra.x_mult } },
@@ -173,10 +179,10 @@ return {
         SMODS.Joker({
             key = "godel",
             config = {
-                extra = { mult = 0, per_hand = 4, threshold = 50, milestone = false },
+                extra = { mult = 0, per_hand = 4, threshold = 50, x_mult = 2, milestone = false },
             },
-            rarity = 3,          -- Rare
-            cost = 7,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             -- 占位：原版图集（0,1）帧，美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -187,7 +193,7 @@ return {
             order = 33,
             loc_vars = function(self, info_queue, center)
                 local e = center.ability.extra
-                return { vars = { e.per_hand, e.threshold } }
+                return { vars = { UNPRV.fmt(e.per_hand), UNPRV.fmt(e.threshold), UNPRV.fmt(e.x_mult) } }
             end,
             calculate = function(self, card, context)
                 -- 每手牌结束 +4 倍率；累计倍率首次超过 50 时 X2（自指梗）
@@ -200,9 +206,9 @@ return {
                         if not e.milestone and e.mult > e.threshold then
                             e.milestone = true
                             return {
-                                message = "X2",
+                                message = "X" .. UNPRV.fmt(e.x_mult),
                                 mult = e.mult,
-                                xmult = 2,
+                                xmult = e.x_mult,
                                 colour = G.C.XMULT,
                             }
                         end
@@ -271,7 +277,7 @@ return {
         SMODS.Joker({
             key = "fields",
             config = {
-                extra = { mult = 30, chips = 15, counted_round = 0 },
+                extra = { mult = 30, chips = 15, dollars_per_math = 1, counted_round = 0 },
             },
             rarity = 3,          -- Rare
             cost = 10,
@@ -286,7 +292,8 @@ return {
                 if G.jokers and G.jokers.cards then
                     n = unprv_count_mathematicians()
                 end
-                return { vars = { center.ability.extra.mult, center.ability.extra.chips, n } }
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.mult), UNPRV.fmt(e.chips), n, UNPRV.fmt(e.dollars_per_math or 1) } }
             end,
             calculate = function(self, card, context)
                 local e = card.ability.extra
@@ -311,9 +318,10 @@ return {
                         e.counted_round = G.GAME.round
                         local n = unprv_count_mathematicians()
                         if n > 0 then
+                            local d = math.floor(n * (e.dollars_per_math or 1) + 0.5)
                             return {
-                                message = "+$" .. n,
-                                dollars = n,
+                                message = "+$" .. d,
+                                dollars = d,
                                 colour = G.C.MONEY,
                             }
                         end

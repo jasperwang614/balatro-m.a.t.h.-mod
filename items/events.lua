@@ -58,12 +58,12 @@ local function unprv_perelman_skip_reward()
     return 5
 end
 
--- 少吃入账：+2 倍率/$1，累计满 $100 达成 X10000
+-- 少吃入账：+mult_per_dollar 倍率/$1，累计满 threshold 达成 X x_mult
 local function unprv_perelman_grow(e, amount)
     if amount <= 0 then return false end
     e.refused = e.refused + amount
-    e.mult = e.mult + amount * 2
-    if e.refused >= 100 and not e.milestone then
+    e.mult = e.mult + amount * (e.mult_per_dollar or 2)
+    if e.refused >= (e.threshold or 100) and not e.milestone then
         e.milestone = true
         return true
     end
@@ -115,15 +115,48 @@ local function unprv_zhang_spawn(card)
     play_sound('tarot1')
 end
 
+-- 页边太窄（2026-12-30 重做）：本回合「次数」= 弃牌数与出牌数比选盲时少掉的次数
+-- 选盲时（setting_blind）记下剩余出牌/弃牌数；中途入手或没记上时退回「已出牌 + 已弃牌」
+local function unprv_margin_fmt(v)
+    if v >= 1e6 then
+        return string.format('%.2e', v)
+    elseif v >= 100 then
+        local s = string.format('%.1f', v)
+        return (s:gsub('%.0$', ''))
+    end
+    local s = string.format('%.2f', v)
+    s = s:gsub('0+$', '')
+    s = s:gsub('%.$', '')
+    return s
+end
+
+local function unprv_margin_values(e)
+    local n = 0
+    local cur = G.GAME and G.GAME.current_round
+    if cur then
+        if e.start_hands and e.start_discards and e.round == G.GAME.round then
+            n = math.max(0, e.start_hands - (cur.hands_left or 0))
+                + math.max(0, e.start_discards - (cur.discards_left or 0))
+        else
+            n = (cur.hands_played or 0) + (cur.discards_used or 0)
+        end
+    end
+    local chips = n * e.per
+    -- 倍率 = 次数 ^ (exp + 次数 × rate)，不封顶：靠加出牌/弃牌次数的手段往上炸
+    local power = n > 0 and (e.exp + n * e.rate) or 0
+    local mult = n > 0 and (n ^ power) or 0
+    return n, chips, mult
+end
+
 return {
     items = {
         SMODS.Joker({
             key = "zuratio",
             config = {
-                extra = { x_mult = 1.5, welcome_used = false },
+                extra = { x_mult = 1.5, welcome_x_mult = 2, welcome_used = false },
             },
-            rarity = 2,          -- Uncommon
-            cost = 6,
+            rarity = 1,          -- Common
+            cost = 4,
             -- 占位：原版 Stuntman
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -132,14 +165,17 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 10,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
-                    -- 传承链欢迎礼：约率被超越后获得本卡，首手 X2 一次
+                    -- 传承链欢迎礼：约率被超越后获得本卡，首手 X welcome_x_mult 一次
                     if not card.ability.extra.welcome_used and G.GAME.unprv_zuratio_unlocked then
                         card.ability.extra.welcome_used = true
                         return {
                             message = '谢谢你，22/7',
-                            xmult = 2,
+                            xmult = card.ability.extra.welcome_x_mult or 2,
                             colour = G.C.XMULT,
                         }
                     end
@@ -182,9 +218,9 @@ return {
             loc_vars = function(self, info_queue, center)
                 return {
                     vars = {
-                        center.ability.extra.pi_mult,
-                        center.ability.extra.epi_mult,
-                        center.ability.extra.ulti_mult,
+                        UNPRV.fmt(center.ability.extra.pi_mult),
+                        UNPRV.fmt(center.ability.extra.epi_mult),
+                        UNPRV.fmt(center.ability.extra.ulti_mult),
                     },
                 }
             end,
@@ -230,7 +266,7 @@ return {
         SMODS.Joker({
             key = "margin",
             config = {
-                extra = { x_mult = 5, proven_mult = 10 },
+                extra = { per = 100, exp = 1.5, rate = 0.5 },
             },
             rarity = 4,          -- Legendary（招牌）
             cost = 20,
@@ -243,21 +279,28 @@ return {
             perishable_compat = true,
             order = 12,
             loc_vars = function(self, info_queue, center)
-                -- 怀尔斯在场 = 隐藏条件被证明：文案切换为揭示版
-                if unprv_has_joker("j_unprv_wiles") then
-                    return { key = "j_unprv_margin_proven", vars = { center.ability.extra.proven_mult } }
-                end
-                return {}
+                local e = center.ability.extra
+                local n, chips, mult = unprv_margin_values(e)
+                return { vars = { UNPRV.fmt(e.per), UNPRV.fmt(e.exp), UNPRV.fmt(e.rate), n, unprv_margin_fmt(chips), unprv_margin_fmt(mult) } }
             end,
             calculate = function(self, card, context)
-                -- 隐藏条件：计分牌含勾股数（不写进描述，等怀尔斯来证明）
+                local e = card.ability.extra
+                -- 选盲时：记下本回合初始的出牌/弃牌次数
+                if context.setting_blind and not context.blueprint then
+                    local cur = G.GAME.current_round
+                    e.start_hands = cur and cur.hands_left or 0
+                    e.start_discards = cur and cur.discards_left or 0
+                    e.round = G.GAME.round
+                    return
+                end
+                -- 每比选盲时少 1 次：+100 筹码，+(次数^(1.5 + 次数×0.5)) 倍率，不封顶
                 if context.joker_main then
-                    local a, b, c = unprv_find_triple(context.full_hand)
-                    if a then
-                        local m = unprv_has_joker("j_unprv_wiles") and card.ability.extra.proven_mult or card.ability.extra.x_mult
+                    local n, chips, mult = unprv_margin_values(e)
+                    if n > 0 then
                         return {
-                            message = localize{ type = 'variable', key = 'a_xmult', vars = { m } },
-                            xmult = m,
+                            message = localize{ type = 'variable', key = 'unprv_margin_used', vars = { n } },
+                            chips = chips,
+                            mult = mult,
                             colour = G.C.MULT,
                         }
                     end
@@ -269,8 +312,8 @@ return {
             config = {
                 extra = { x_mult = 2 },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             -- 占位：原版 Bootstraps
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -279,6 +322,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 13,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 -- 怀尔斯：勾股数（费马大定理 n=2 的边界特例）→ X2
                 if context.joker_main then
@@ -308,6 +354,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 14,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             remove_from_deck = function(self, card, from_debuff)
                 -- 决斗前夜被销毁/出售 → 生成群论（"他死了。群论活了下来。"）
                 if not from_debuff and G.jokers and G.jokers.cards then
@@ -338,8 +387,8 @@ return {
                     consumable_count = 8,   -- 期满发放的负片消耗牌数
                 },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 4,          -- Legendary
+            cost = 20,
             -- 占位：原版（2,3）帧，美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -354,7 +403,12 @@ return {
                 if e.triggered then
                     return { key = 'j_unprv_zhang_awake' }
                 end
-                return { vars = { e.rounds or 0, e.dormant_rounds, e.joker_count, e.consumable_count } }
+                return { vars = {
+                    e.rounds or 0,
+                    tostring(math.ceil((e.dormant_rounds or 7) - 1e-9)),
+                    tostring(math.floor((e.joker_count or 0) + 1e-9)),
+                    tostring(math.floor((e.consumable_count or 0) + 1e-9)),
+                } }
             end,
             calculate = function(self, card, context)
                 -- 蛰伏七年：前 7 回合白板；期满一次性发放战利品，此后不再生效
@@ -374,7 +428,7 @@ return {
         }),
         SMODS.Joker({
             key = 'perelman',
-            config = { extra = { refused = 0, mult = 0, milestone = false, counted_round = 0 } },
+            config = { extra = { refused = 0, mult = 0, milestone = false, counted_round = 0, mult_per_dollar = 2, threshold = 100, x_mult = 10000 } },
             rarity = 3,          -- Rare
             cost = 8,
             -- 占位：原版（5,4）帧，美术图集完成后换 unprv_jokers
@@ -391,7 +445,13 @@ return {
             order = 16,
             loc_vars = function(self, info_queue, card)
                 local e = card.ability.extra
-                return { vars = { e.refused, e.mult } }
+                return { vars = {
+                    e.refused,
+                    UNPRV.fmt(e.mult),
+                    UNPRV.fmt(e.mult_per_dollar or 2),
+                    UNPRV.fmt(e.threshold or 100),
+                    UNPRV.fmt(e.x_mult),
+                } }
             end,
             calculate = function(self, card, context)
                 local e = card.ability.extra
@@ -420,23 +480,23 @@ return {
                     local amount = unprv_perelman_skip_reward()
                     local hit_milestone = unprv_perelman_grow(e, amount)
                     return {
-                        message = '少吃 $' .. amount .. '：+' .. (amount * 2) .. ' 倍率',
+                        message = '少吃 $' .. amount .. '：+' .. UNPRV.fmt(amount * (e.mult_per_dollar or 2)) .. ' 倍率',
                         colour = G.C.MULT,
                     }
                 end
-                -- 计分：平铺 +2/$1 倍率；少吃满 $100 后永久 X10000
+                -- 计分：平铺 +mult_per_dollar/$1 倍率；少吃满 threshold 后永久 X x_mult
                 if context.joker_main and not context.blueprint then
                     if e.milestone then
                         return {
-                            message = 'X10000',
+                            message = 'X' .. UNPRV.fmt(e.x_mult),
                             mult = e.mult,
-                            xmult = 10000,
+                            xmult = e.x_mult,
                             colour = G.C.XMULT,
                         }
                     end
                     if e.mult > 0 then
                         return {
-                            message = '+' .. e.mult,
+                            message = '+' .. UNPRV.fmt(e.mult),
                             mult = e.mult,
                             colour = G.C.MULT,
                         }
@@ -446,9 +506,9 @@ return {
         }),
         SMODS.Joker({
             key = 'calabiyau',
-            config = { extra = { counted_round = 0 } },
-            rarity = 3,          -- Rare
-            cost = 10,
+            config = { extra = { counted_round = 0, chips = 100, mult = 20, x_mult = 2, dollars = 8 } },
+            rarity = 2,          -- Uncommon
+            cost = 6,
             atlas = 'unprv_jokers',
             pos = { x = 1, y = 0 },
             blueprint_compat = true,
@@ -457,41 +517,53 @@ return {
             order = 17,
             loc_vars = function(self, info_queue, card)
                 local view = ((G.GAME.round or 1) - 1) % 4
-                return { vars = { localize('unprv_calabiyau_v' .. view) } }
+                local e = card.ability.extra
+                local d = tostring(math.floor((e.dollars or 0) + 0.5))
+                local vval
+                if view == 0 then vval = UNPRV.fmt(e.chips)
+                elseif view == 1 then vval = UNPRV.fmt(e.mult)
+                elseif view == 2 then vval = UNPRV.fmt(e.x_mult)
+                else vval = d end
+                return { vars = {
+                    localize{ type = 'variable', key = 'unprv_calabiyau_v' .. view, vars = { vval } },
+                    UNPRV.fmt(e.chips), UNPRV.fmt(e.mult), UNPRV.fmt(e.x_mult), d,
+                } }
             end,
             calculate = function(self, card, context)
                 -- 视角由回合号决定（跳过盲注也算一回合）：
-                -- 第1回合 +100筹码，第2 +20倍率，第3 X2，第4 +$8，四回合循环
+                -- 第1回合 +chips筹码，第2 +mult倍率，第3 X x_mult，第4 +$dollars，四回合循环
                 local view = ((G.GAME.round or 1) - 1) % 4
+                local e = card.ability.extra
                 -- 视角 0/1/2：计分时每手牌生效
                 if context.joker_main and not context.blueprint then
                     if view == 0 then
                         return {
-                            message = '+100',
-                            chips = 100,
+                            message = '+' .. UNPRV.fmt(e.chips),
+                            chips = e.chips,
                             colour = G.C.CHIPS,
                         }
                     elseif view == 1 then
                         return {
-                            message = '+20',
-                            mult = 20,
+                            message = '+' .. UNPRV.fmt(e.mult),
+                            mult = e.mult,
                             colour = G.C.MULT,
                         }
                     elseif view == 2 then
                         return {
-                            message = 'X2',
-                            xmult = 2,
+                            message = 'X' .. UNPRV.fmt(e.x_mult),
+                            xmult = e.x_mult,
                             colour = G.C.XMULT,
                         }
                     end
                 end
-                -- 视角 3：回合结束发 $8（按回合去重，end_of_round 一回合派发多次）
+                -- 视角 3：回合结束发 dollars 块钱（按回合去重，end_of_round 一回合派发多次）
                 if context.end_of_round and context.main_eval and not context.individual and not context.blueprint and not context.retrigger_joker then
                     if view == 3 and card.ability.extra.counted_round ~= G.GAME.round then
                         card.ability.extra.counted_round = G.GAME.round
+                        local d = math.floor(e.dollars + 0.5)
                         return {
-                            message = '+$8',
-                            dollars = 8,
+                            message = '+$' .. d,
+                            dollars = d,
                             colour = G.C.MONEY,
                         }
                     end

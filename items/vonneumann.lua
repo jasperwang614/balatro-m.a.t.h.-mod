@@ -148,9 +148,9 @@ return {
                         ret = { message = '定理', mult = 8, colour = G.C.MULT }
                     elseif aug == 'corollary' then
                         ret = { message = '推论', chips = 8, colour = G.C.CHIPS }
-                    elseif aug == 'conjecture' and pseudorandom('unprv_vn_conj') > 0.5 then
+                    elseif aug == 'conjecture' and ((UNPRV.bertrand_active and UNPRV.bertrand_active()) or pseudorandom('unprv_vn_conj') > 0.5) then
                         ret = { message = '猜想', mult = 12, colour = G.C.MULT }
-                    elseif aug == 'probability' and pseudorandom('unprv_vn_prob') > 0.75 then
+                    elseif aug == 'probability' and ((UNPRV.bertrand_active and UNPRV.bertrand_active()) or pseudorandom('unprv_vn_prob') > 0.75) then
                         ret = { message = 'X2', xmult = 2, colour = G.C.XMULT }
                     elseif aug == 'expectation' then
                         ret = { message = '期望', mult = 6, colour = G.C.MULT }

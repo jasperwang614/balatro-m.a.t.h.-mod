@@ -16,6 +16,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 10,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.per_rank) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local seen = {}
@@ -50,6 +53,10 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 11,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.shift), UNPRV.fmt(e.odd_mult) } }
+            end,
             calculate = function(self, card, context)
                 -- 左移位：偶数计分牌筹码 ×2；奇数计分牌 +1 倍率。
                 -- 硅族（石头、玻璃）双吃两效果——隐藏彩蛋，不进描述。
@@ -88,7 +95,7 @@ return {
         SMODS.Joker({
             key = "heatdeath",
             config = {
-                extra = { min_mult = 4, max_mult = 12 },
+                extra = { min_mult = 4, max_mult = 12, decay = 0.5 },
             },
             rarity = 3,          -- Rare
             cost = 8,
@@ -99,8 +106,12 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 12,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.min_mult), UNPRV.fmt(e.max_mult), UNPRV.fmt(e.decay or 0.5) } }
+            end,
             calculate = function(self, card, context)
-                -- 热寂：每回合首出随机 X4~X12，之后每次出牌减半（最低 X1），回合结束重置
+                -- 热寂：每回合首出随机 X4~X12，之后每次出牌按 decay 衰减（默认减半，最低 X1），回合结束重置
                 if context.end_of_round and not context.retrigger_joker and not context.blueprint then
                     card.ability.extra.round_hands = nil
                     card.ability.extra.current = nil
@@ -109,12 +120,14 @@ return {
                     local e = card.ability.extra
                     e.round_hands = (e.round_hands or 0) + 1
                     if e.round_hands == 1 then
-                        e.current = e.min_mult + math.floor(pseudorandom("unprv_heatdeath_" .. G.GAME.round) * (e.max_mult - e.min_mult + 1))
+                        local lo, hi = e.min_mult, e.max_mult
+                        if hi < lo then lo, hi = hi, lo end
+                        e.current = math.max(1, math.floor(lo + math.floor(pseudorandom("unprv_heatdeath_" .. G.GAME.round) * (hi - lo + 1)) + 0.5))
                     else
-                        e.current = math.max(1, math.floor(e.current * 0.5))
+                        e.current = math.max(1, math.floor(e.current * (e.decay or 0.5)))
                     end
                     return {
-                        message = "X" .. e.current,
+                        message = "X" .. UNPRV.fmt(e.current),
                         xmult = e.current,
                         colour = G.C.MULT,
                     }
@@ -136,14 +149,20 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 13,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.count), UNPRV.fmt(e.x_mult) } }
+            end,
             calculate = function(self, card, context)
-                -- 麦克斯韦妖：5 张计分牌点数严格单调（递增或递减）→ X4
+                -- 麦克斯韦妖：每 count 张计分牌点数严格单调（递增或递减）→ X x_mult
+                -- count 被熵增乘成小数时按「至少 ceil(count) 张」判定（UNPRV.count_hit）
                 if context.joker_main then
                     local ids = {}
                     for _, c in ipairs(context.scoring_hand) do
                         ids[#ids + 1] = c:get_id()
                     end
-                    if #ids == card.ability.extra.count then
+                    local e = card.ability.extra
+                    if UNPRV.count_hit(#ids, e.count) then
                         local inc, dec = true, true
                         for i = 2, #ids do
                             if ids[i] <= ids[i - 1] then inc = false end
@@ -151,8 +170,8 @@ return {
                         end
                         if inc or dec then
                             return {
-                                message = localize{ type = 'variable', key = 'a_xmult', vars = { card.ability.extra.x_mult } },
-                                xmult = card.ability.extra.x_mult,
+                                message = localize{ type = 'variable', key = 'a_xmult', vars = { e.x_mult } },
+                                xmult = e.x_mult,
                                 colour = G.C.MULT,
                             }
                         end

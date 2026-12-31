@@ -1,6 +1,6 @@
 -- 梗线 · 快乐与传播（设计文档 §2.4）
--- e：自然常数。核弹定位；商店池门槛：连续 3 手牌得分递增 + 累计 $27 利息
--- （连续递增 = (1+1/n)ⁿ 单调逼近 e 的极限；利息呼应 e 在连续复利中的地位）。
+-- e：自然常数。核弹定位；商店池门槛：累计 $27 利息
+-- （利息呼应 e 在连续复利中的地位）。
 
 -- 奇变偶不变：奇数牌 +1 永久变偶（3→4、5→6、7→8、9→10、J→Q、K→A）
 local function is_odd_card(c)
@@ -32,27 +32,6 @@ local function odd_to_even(card)
 end
 
 -- ===== e 的解锁门槛钩子 =====
--- 每手牌结算后：连续得分递增追踪（方案 A：连续 3 手每手都高于上一手）
-local evaluate_play_ref = G.FUNCS.evaluate_play
-function G.FUNCS.evaluate_play(e)
-    evaluate_play_ref(e)
-    if G.GAME and G.GAME.current_round and G.GAME.current_round.current_hand then
-        local score = G.GAME.current_round.current_hand.chip_total or 0
-        local last = G.GAME.unprv_e_last_score
-        if last == nil then
-            G.GAME.unprv_e_streak = 1
-        elseif score > last then
-            G.GAME.unprv_e_streak = (G.GAME.unprv_e_streak or 1) + 1
-        else
-            G.GAME.unprv_e_streak = 1
-        end
-        G.GAME.unprv_e_last_score = score
-        if G.GAME.unprv_e_streak >= 3 then
-            G.GAME.unprv_e_streak_met = true
-        end
-    end
-end
-
 -- 记录每回合开始时的余额（用于推算本回合利息；new_round 才是回合初始化）
 local new_round_ref = new_round
 function new_round()
@@ -79,7 +58,8 @@ function Game:update_shop(dt)
             G.GAME.unprv_interest_total = UNPRV.num(G.GAME.unprv_interest_total or 0) + interest
             G.GAME.unprv_shop_pending = false
         end
-        if G.GAME.unprv_e_streak_met and UNPRV.num(G.GAME.unprv_interest_total or 0) >= 27 then
+        -- 累计利息满 $27 解禁（不再要求三手连胜）
+        if UNPRV.num(G.GAME.unprv_interest_total or 0) >= 27 then
             G.GAME.banned_keys["j_unprv_euler"] = nil
             UNPRV.unlock('ach_unprv_e_gate')
         else
@@ -99,8 +79,8 @@ return {
                     chips_chance = 0.73,
                 },
             },
-            rarity = 3,          -- Rare（核弹定位，价格显示 ≈3，UI 层暂按 $3）
-            cost = 3,
+            rarity = 4,          -- Legendary
+            cost = 20,
             -- 占位：原版 Joker（$1 基础小丑），美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 8, y = 7 },
@@ -109,7 +89,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 3,
-
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.e) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local e = card.ability.extra.e
@@ -128,7 +110,9 @@ return {
                             has8 = true
                         end
                     end
+                    -- 贝特朗悖论在场：概率判定必成功（直接触发）
                     local trigger = (has2 and has7 and hasA and has8)
+                        or (UNPRV.bertrand_active and UNPRV.bertrand_active())
                         or (pseudorandom("unprv_euler") < math.min(1, e / #hand))
                     if trigger then
                         local cur = G.GAME.current_round.current_hand
@@ -165,6 +149,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 10,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local has7, has3 = false, false
@@ -191,14 +178,17 @@ return {
             config = {
                 extra = { chips = 10 },
             },
-            rarity = 2,          -- Uncommon
-            cost = 6,
+            rarity = 1,          -- Common
+            cost = 4,
             atlas = 'unprv_jokers',
             pos = { x = 2, y = 7 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
             order = 11,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.chips) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local hand = context.full_hand
@@ -222,16 +212,20 @@ return {
         SMODS.Joker({
             key = "oneten",
             config = {
-                extra = { per_ace = 10 },
+                extra = { per_ace = 10, need = 2 },
             },
-            rarity = 2,          -- Uncommon
-            cost = 5,
+            rarity = 1,          -- Common
+            cost = 4,
             atlas = 'unprv_jokers',
             pos = { x = 4, y = 7 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
             order = 12,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { tostring(math.ceil((e.need or 2) - 1e-9)), UNPRV.fmt(e.per_ace) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local aces = 0
@@ -240,10 +234,10 @@ return {
                             aces = aces + 1
                         end
                     end
-                    if aces >= 2 then
+                    if aces >= card.ability.extra.need then
                         local bonus = aces * card.ability.extra.per_ace
                         return {
-                            message = "+" .. bonus,
+                            message = "+" .. UNPRV.fmt(bonus),
                             chips = bonus,
                             colour = G.C.CHIPS,
                         }
@@ -254,7 +248,7 @@ return {
         SMODS.Joker({
             key = "symmetry",
             config = {
-                extra = { x_mult = 2 },
+                extra = { x_mult = 2, need = 3 },
             },
             rarity = 2,          -- Uncommon
             cost = 6,
@@ -266,13 +260,17 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 13,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.x_mult), tostring(math.ceil((e.need or 3) - 1e-9)) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local ids = {}
                     for _, c in ipairs(context.full_hand) do
                         ids[#ids + 1] = c:get_id()
                     end
-                    if #ids >= 3 then
+                    if #ids >= (card.ability.extra.need or 3) then
                         local pal = true
                         for i = 1, math.floor(#ids / 2) do
                             if ids[i] ~= ids[#ids - i + 1] then
@@ -294,18 +292,20 @@ return {
         SMODS.Joker({
             key = "oddeven",
             config = {
-                extra = { sell_increase = 2 },
+                extra = { sell_increase = 2, need_odds = 3 },
             },
-            rarity = 3,          -- Rare（升级为转换引擎）
-            cost = 12,
-            -- 占位：原版 Half
-            pos = { x = 7, y = 0 },
+            rarity = 2,          -- Uncommon（升级为转换引擎）
+            cost = 6,
+            -- 占位：原版 Half → unprv_misc 帧 1
+            atlas = 'unprv_misc',
+            pos = { x = 1, y = 0 },
             blueprint_compat = true,
             eternal_compat = true,
             perishable_compat = true,
             order = 14,
             loc_vars = function(self, info_queue, center)
-                return { vars = { center.ability.extra.sell_increase } }
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.sell_increase), tostring(math.max(0, math.floor((e.need_odds or 3) + 0.5))) } }
             end,
             calculate = function(self, card, context)
                 -- 每回合第一手牌：保证最多 3 张奇数（牌堆有就补），并全部变偶
@@ -319,7 +319,7 @@ return {
                             non_odds[#non_odds + 1] = c
                         end
                     end
-                    local needed = math.max(0, 3 - #odds)
+                    local needed = math.max(0, math.floor((card.ability.extra.need_odds or 3) + 0.5) - #odds)
                     if needed > 0 and #non_odds > 0 and G.deck and G.deck.cards then
                         local deck_cards = G.deck.cards
                         local i = #deck_cards
@@ -399,6 +399,10 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 15,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.max_mult), UNPRV.fmt(e.min_mult) } }
+            end,
             calculate = function(self, card, context)
                 if context.joker_main then
                     local e = card.ability.extra
@@ -437,6 +441,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 16,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 -- 二八定律：本手牌只打出 1 张 → X4
                 if context.joker_main and #context.full_hand == 1 then
@@ -452,6 +459,7 @@ return {
             key = "centrallimit",
             config = {
                 extra = {
+                    mult = 1,
                     bonus = { [7] = 8, [6] = 6, [8] = 6, [5] = 4, [9] = 4, [4] = 2, [10] = 2 },
                 },
             },
@@ -465,16 +473,24 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 17,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                local m = e.mult or 1
+                local b = e.bonus or {}
+                return { vars = { UNPRV.fmt((b[7] or 0) * m), UNPRV.fmt((b[6] or 0) * m), UNPRV.fmt((b[5] or 0) * m), UNPRV.fmt((b[4] or 0) * m) } }
+            end,
             calculate = function(self, card, context)
                 -- 中心极限：点数越接近均值 7，奖励越高
                 if context.joker_main then
+                    local e = card.ability.extra
                     local total = 0
                     for _, c in ipairs(context.full_hand) do
-                        total = total + (card.ability.extra.bonus[c:get_id()] or 0)
+                        total = total + (e.bonus[c:get_id()] or 0)
                     end
+                    total = total * (e.mult or 1)
                     if total > 0 then
                         return {
-                            message = "+" .. total,
+                            message = "+" .. UNPRV.fmt(total),
                             mult = total,
                             colour = G.C.MULT,
                         }
@@ -487,8 +503,8 @@ return {
             config = {
                 extra = { x_mult = 2 },
             },
-            rarity = 2,          -- Uncommon（梗线招牌）
-            cost = 5,
+            rarity = 1,          -- Common（梗线招牌）
+            cost = 4,
             -- 占位：原版（1,4）帧，美术图集完成后换 unprv_jokers
             atlas = 'unprv_jokers',
             pos = { x = 9, y = 6 },
@@ -496,6 +512,9 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 18,
+            loc_vars = function(self, info_queue, center)
+                return { vars = { UNPRV.fmt(center.ability.extra.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 -- 注意到：每回合第一手牌抽齐后随机“注意到”1 张手牌，
                 -- 直接打上角标贴纸（unprv_notice），该牌本回合计分 X2
@@ -561,9 +580,10 @@ return {
                         local ok1q84 = ids[1] == 14 and ids[2] == 12 and ids[3] == 8 and ids[4] == 4
                         if ok1984 or ok1q84 then
                             UNPRV.unlock('ach_unprv_q84')
+                            local e = card.ability.extra
                             return {
-                                message = 'X1984',
-                                xmult = card.ability.extra.x_mult,
+                                message = 'X' .. UNPRV.fmt(e.x_mult),
+                                xmult = e.x_mult,
                                 colour = G.C.XMULT,
                             }
                         end

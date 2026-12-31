@@ -1,62 +1,72 @@
 -- 质数系列（v1.4）：质数牌组 + 格林-陶定理
+-- PRIME_SET 供质数牌组 / 格林-陶定理 / 其它质数牌效果共用。
 
 local PRIME_SET = { [2] = true, [3] = true, [5] = true, [7] = true, [11] = true, [13] = true }
 UNPRV.prime_set = PRIME_SET  -- 供优惠券计分效果（UNPRV.calculate）查询
 
--- selected_back_key 可能是中心表也可能是字符串，兼容两种
-local function unprv_is_prime_deck()
-    local sb = G.GAME and G.GAME.selected_back_key
-    if type(sb) == 'table' and sb.key == 'b_unprv_prime' then
-        return true
-    end
-    if type(sb) == 'string' and sb == 'b_unprv_prime' then
-        return true
-    end
-    return false
+-- 质数牌组（2026-12-31 重做）：
+-- 1) 牌背用自建图集 unprv_prime_back（assets/1x|2x/prime_back.png，71x95），
+--    不再借用 centers 图集坐标（旧版 {0,4} 其实是挑战牌组 b_challenge 的背图）。
+-- 2) 起始牌堆走 SMODS 内置的 initial_deck 白名单（lovely/playing_card.toml 对
+--    Game:start_run 的补丁直接过滤 card_protos），由原版 card_from_control 建牌，
+--    所以每张都是干净的 c_base 标准牌，不会带随机增强/版本（旧版 create_card 的坑）。
+--    ranks/suits 用的是 SMODS 点数/花色键：J = 'Jack'、K = 'King'。
+-- 3) 开局送的哥德巴赫猜想在 apply 里排队列事件，等新一局的 G.jokers 建好后再发。
+-- 4) 牌组第二页（2026-12-31）：不能只写 SMODS.Back 的 order——
+--    SMODS.insert_pool 会把 order 强制改成「池里上一张.order + 1」，而且 injectItems 排序时
+--    已解锁牌组会减 100 提前（原版 15 个牌组大多还锁着），质数牌组会被顶到红色牌组后面第 1 位。
+--    这里在 injectItems 之后直接把 order 设成一个无论解没解锁都排在原版 15 个牌组之后的值并重排，
+--    这样牌组选择第 1 页只放原版 10 个牌组，质数牌组落到第 2 页末尾。
+UNPRV.PRIME_BACK_KEY = 'b_unprv_prime'
+UNPRV.PRIME_BACK_ORDER = 200
+
+function UNPRV.fix_prime_back_order()
+    if not (G.P_CENTERS and G.P_CENTER_POOLS and G.P_CENTER_POOLS.Back) then return end
+    local back = G.P_CENTERS[UNPRV.PRIME_BACK_KEY]
+    if not back then return end
+    back.order = UNPRV.PRIME_BACK_ORDER
+    table.sort(G.P_CENTER_POOLS.Back, function(a, b)
+        return (a.order - (a.unlocked and 100 or 0)) < (b.order - (b.unlocked and 100 or 0))
+    end)
 end
 
--- 质数牌组：全副 24 张质数牌（2/3/5/7/J/K × 四花色），开局自带哥德巴赫猜想
-local game_start_run_ref = Game.start_run
-function Game:start_run(args)
-    game_start_run_ref(self, args)
-    if G.GAME and unprv_is_prime_deck() and not G.GAME.unprv_prime_deck_built then
-        G.GAME.unprv_prime_deck_built = true
-        -- 首手牌在回合开始时才发，此时重建牌堆来得及
-        for i = #G.deck.cards, 1, -1 do
-            G.deck:remove_card(G.deck.cards[i])
-        end
-        local suits = { 'S', 'H', 'D', 'C' }
-        local ranks = { '2', '3', '5', '7', 'J', 'K' }
-        for _, s in ipairs(suits) do
-            for _, r in ipairs(ranks) do
-                local c = SMODS.create_card({ set = 'Playing Card', area = G.deck, front = s .. '_' .. r })
-                if c then
-                    c:add_to_deck()
-                    G.deck:emplace(c)
-                end
-            end
-        end
-        G.deck:shuffle()
-        G.deck:hard_set_T()
-        add_joker('j_unprv_goldbach', nil, true)
-    end
+local unprv_primes_inject_ref = SMODS.injectItems
+function SMODS.injectItems(...)
+    local res = unprv_primes_inject_ref(...)
+    local ok, err = pcall(UNPRV.fix_prime_back_order)
+    if not ok then print('[unprv prime] fix_prime_back_order failed: ' .. tostring(err)) end
+    return res
 end
+
+SMODS.Back({
+    key = 'prime',
+    atlas = 'unprv_prime_back',
+    pos = { x = 0, y = 0 },
+    config = {},
+    initial_deck = {
+        ranks = { '2', '3', '5', '7', 'Jack', 'King' },
+        suits = { 'Spades', 'Hearts', 'Clubs', 'Diamonds' },
+    },
+    apply = function(self, back)
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                local ok, err = pcall(add_joker, 'j_unprv_goldbach', nil, true)
+                if not ok then print('[unprv prime] add_joker failed: ' .. tostring(err)) end
+                return true
+            end,
+        }))
+    end,
+})
 
 return {
     items = {
-        SMODS.Back({
-            key = 'prime',
-            name = 'Prime Deck',
-            pos = { x = 0, y = 4 },
-            config = {},
-        }),
         SMODS.Joker({
             key = 'green_tao',
             config = {
                 extra = { x_mult = 3 },
             },
-            rarity = 3,          -- Rare
-            cost = 8,
+            rarity = 2,          -- Uncommon
+            cost = 6,
             -- 占位：原版（3,2）帧
             atlas = 'unprv_jokers',
             pos = { x = 0, y = 1 },
@@ -65,6 +75,10 @@ return {
             eternal_compat = true,
             perishable_compat = true,
             order = 48,
+            loc_vars = function(self, info_queue, center)
+                local e = center.ability.extra
+                return { vars = { UNPRV.fmt(e.x_mult) } }
+            end,
             calculate = function(self, card, context)
                 -- ≥3 张质数牌成等差（3,5,7 / 3,7,J）：X3
                 if context.joker_main then
@@ -85,9 +99,10 @@ return {
                         for j = i + 1, #ids do
                             for k = j + 1, #ids do
                                 if ids[j] - ids[i] == ids[k] - ids[j] then
+                                    local e = card.ability.extra
                                     return {
-                                        message = 'X3',
-                                        xmult = card.ability.extra.x_mult,
+                                        message = 'X' .. UNPRV.fmt(e.x_mult),
+                                        xmult = e.x_mult,
                                         colour = G.C.MULT,
                                     }
                                 end

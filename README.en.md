@@ -4,7 +4,7 @@
 
 A math-themed Balatro content mod: conjectures, great moments in mathematical history, entropy, memes and named numbers — the whole mathematical universe pressed into jokers.
 
-**v1.4.3**: 56 jokers + 6 consumables + a 4-voucher chain + 1 custom deck + 8 achievements. This release brings a full card-art refresh: the `unprv_jokers` atlas grows to 90 frames (10×9), about 50 jokers get new art, and 1Q84 and wheat use their own atlases. The main menu gets a black-and-green vortex background with a configurable showcase card; a new config tab covers the showcase card and the Crazy Mode retrigger (levels 0–3, off by default); Attention Is All You Need is reworked; and The Hook blind no longer fails to settle. Playtesting and feedback are all welcome.
+**v1.4.4**: New rarity **unproven** with its first card **Unproven Chaos** (when you fail to reach the blind score, it destroys other jokers instead of ending the run), 7 new paradox jokers at legendary strength (Goodstein / Wilson / Monster / Weierstrass / Vitali / Galileo / Bertrand), a new card **Variable** (2% chance for shop jokers to roll legendary), legendaries removed from Math Booster packs, and the Prime deck moved to deck-select page 2. All placeholder art is gone: new art for the paradox set, Unproven Chaos, Variable, G2-in-box, and Odd→Even; 4 new Tarots + 1 Spectral; new booster pack, voucher and animated blind art; stickers moved bottom-left with hover descriptions. Playtesting and feedback are all welcome.
 
 ## Installation
 

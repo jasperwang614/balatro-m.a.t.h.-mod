@@ -4,13 +4,21 @@
 
 数学主题 Balatro 内容 Mod：猜想、大事件、熵、梗、名数——把整个数学宇宙做进小丑牌。
 
-**v1.4.3**：56 张小丑 + 6 张消耗牌 + 4 张优惠券链 + 1 个自定义牌组 + 8 个成就。本版卡面全面翻新：`unprv_jokers` 图集扩至 90 帧（10×9），约 50 张小丑换上全新卡面，1Q84 与 wheat 使用独立图集；主菜单加入黑绿漩涡背景与可切换的展示卡；新增配置页（主菜单展示卡、疯狂模式重触发 0–3 档，默认关闭）；重做 Attention Is All You Need；修复钩子盲注不结算的问题。欢迎试玩与反馈。
+**v1.4.4**：新增稀有度「未证 unproven」与首张卡未证混沌（没到分数时销毁其他小丑续命），悖论线 7 张传奇强度新小丑（古德斯坦 / 威尔逊 / 魔群 / 魏尔斯特拉斯 / 维塔利 / 伽利略 / 贝特朗），新卡变量（商店 2% 刷出传奇），传奇退出数学小丑包，质数牌组移至牌组第二页；美术占位全清零——悖论/混沌/变量/鸡兔同笼/奇变偶不变新卡面、4 塔罗 + 1 幻灵、2 小丑包、3 优惠券、七桥盲注动画、贴纸左下角 + 悬停文案。欢迎试玩与反馈。
 
 ## 安装
 
 1. 安装 [Steamodded (SMODS)](https://github.com/Steamodded/smods) 与 [Lovely](https://github.com/ethangreen-dev/lovely-injector)（依赖 Lovely + SMODS 1.0+，无需 Talisman）。
 2. 将本文件夹放入 `%APPDATA%/Balatro/Mods/`。
 3. 启动游戏，MODS 菜单应能看到 UNPROVEN。
+
+## 下载与分发渠道
+
+- **GitHub Releases（主渠道）**：<https://github.com/jasperwang614/balatro-m.a.t.h.-mod/releases> —— 各版本 zip 与完整更新日志
+- **腾讯文档（更新日志在线版）**：<https://docs.qq.com/aio/DTkROa09VT1JsSkZZ>
+- **微云网盘**：见作者分享链接（国内直连下载用）
+
+## 安装（English）
 
 ## 内容（v1.4.2 · 56 张 Joker + 6 消耗 + 4 优惠券 + 1 牌组 + 8 成就 + 1 Boss + 1 挑战 + 2 小丑包）
 
